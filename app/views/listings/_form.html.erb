@@ -1,0 +1,122 @@
+<%= form_with model: listing, class: "mt-6 space-y-8" do |form| %>
+  <% if listing.errors.any? %>
+    <div class="rounded-2xl border-l-4 border-error-600 bg-error-50 px-4 py-3 text-error-700" role="alert">
+      <p class="font-extrabold"><%= t("listings.form.errors_heading") %></p>
+      <ul class="mt-1 list-disc pl-5">
+        <% listing.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <fieldset class="space-y-3">
+    <legend class="field-label"><%= t("listings.form.purpose") %></legend>
+    <div class="flex gap-2">
+      <% Listing.purposes.each_key do |purpose| %>
+        <label class="chip flex-1 justify-center">
+          <%= form.radio_button :purpose, purpose, class: "sr-only" %>
+          <%= t("listings.purposes.#{purpose}") %>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend class="field-label"><%= t("listings.form.kind") %></legend>
+    <div class="flex flex-wrap gap-2">
+      <% Listing::KINDS.each do |kind| %>
+        <label class="chip">
+          <%= form.radio_button :kind, kind, class: "sr-only", required: true %>
+          <%= t("listings.kinds.#{kind}") %>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+
+  <div>
+    <%= form.label :title, class: "field-label" %>
+    <%= form.text_field :title, class: "field-input", maxlength: 90, required: true, placeholder: t("listings.form.title_placeholder") %>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= form.label :price_npr, class: "field-label" %>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex min-h-12 items-center rounded-2xl bg-muted-100 px-4 font-semibold text-muted-700"><%= t("money.currency") %></span>
+        <%= form.number_field :price_npr, class: "field-input", min: 1, step: 1, inputmode: "numeric", required: true %>
+      </div>
+      <p class="field-hint"><%= t("listings.form.price_hint") %></p>
+    </div>
+
+    <div>
+      <%= form.label :area_id, class: "field-label" %>
+      <%= form.collection_select :area_id, Area.ordered, :id, :name, { prompt: t("listings.form.area_prompt") }, class: "field-input", required: true %>
+    </div>
+
+    <div>
+      <%= form.label :bedrooms, class: "field-label" %>
+      <%= form.number_field :bedrooms, class: "field-input", min: 0, max: 50, inputmode: "numeric" %>
+    </div>
+
+    <div>
+      <%= form.label :size_aana, class: "field-label" %>
+      <%= form.number_field :size_aana, class: "field-input", min: 0, step: 0.01, inputmode: "decimal" %>
+      <p class="field-hint"><%= t("listings.form.size_hint") %></p>
+    </div>
+  </div>
+
+  <div data-controller="map" <%= tag.attributes(data: map_data(editable: true, center: [ 27.7, 85.33 ], zoom: 13).except(:controller)) %>>
+    <div class="flex items-baseline justify-between">
+      <span class="field-label"><%= t("listings.form.pin") %></span>
+      <button type="button" class="link text-sm" data-action="map#locate"><%= t("listings.form.use_location") %></button>
+    </div>
+    <p class="field-hint mt-0 mb-2" data-map-target="hint"><%= t("listings.form.pin_hint") %></p>
+    <div class="h-72 overflow-hidden rounded-card border border-muted-200 bg-muted-100" data-map-target="canvas"></div>
+    <%= hidden_field_tag "listing[pin][lat]", listing.lat, data: { map_target: "lat" } %>
+    <%= hidden_field_tag "listing[pin][lng]", listing.lng, data: { map_target: "lng" } %>
+    <p class="field-hint flex items-start gap-1.5">
+      <%= icon(:shield, css: "mt-0.5 size-4 shrink-0 text-marigold-600") %>
+      <%= t("listings.form.pin_privacy") %>
+    </p>
+  </div>
+
+  <%= render "shared/photo_picker", field_name: "listing[photo_ids][]", photos: listing.photos %>
+
+  <fieldset>
+    <legend class="field-label"><%= t("listings.form.amenities") %></legend>
+    <div class="flex flex-wrap gap-2">
+      <% Listing::AMENITIES.each do |amenity| %>
+        <label class="chip">
+          <%= check_box_tag "listing[amenities][]", amenity, listing.amenities.include?(amenity), class: "sr-only", id: "amenity_#{amenity}" %>
+          <%= t("listings.amenities.#{amenity}") %>
+        </label>
+      <% end %>
+    </div>
+    <%= hidden_field_tag "listing[amenities][]", "" %>
+  </fieldset>
+
+  <div>
+    <%= form.label :description, class: "field-label" %>
+    <%= form.text_area :description, rows: 5, maxlength: 3000, class: "field-input py-3", placeholder: t("listings.form.description_placeholder") %>
+  </div>
+
+  <fieldset>
+    <legend class="field-label"><%= t("listings.form.poster_type") %></legend>
+    <div class="grid gap-2 sm:grid-cols-2">
+      <% Listing.poster_types.each_key do |poster_type| %>
+        <label class="flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl border border-muted-200 p-4 has-checked:border-ink-800 has-checked:bg-ink-50">
+          <%= form.radio_button :poster_type, poster_type, class: "mt-1 accent-ink-800", required: true %>
+          <span>
+            <span class="block font-semibold text-ink-900"><%= t("listings.poster_types.#{poster_type}") %></span>
+            <span class="block text-sm text-muted-600"><%= t("listings.form.poster_type_hints.#{poster_type}") %></span>
+          </span>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+
+  <div class="sticky bottom-20 z-10 md:static">
+    <%= form.button t("listings.form.submit_#{listing.new_record? ? "new" : "edit"}"), class: "btn btn-accent w-full text-lg shadow-lg md:shadow-none" %>
+  </div>
+<% end %>

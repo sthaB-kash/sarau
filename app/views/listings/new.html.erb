@@ -1,0 +1,8 @@
+<% content_for :title, t(".title") %>
+
+<div class="mx-auto max-w-2xl">
+  <h1 class="text-3xl font-extrabold text-ink-900"><%= t(".heading") %></h1>
+  <p class="mt-1 text-muted-600"><%= t(".body") %></p>
+
+  <%= render "form", listing: @listing %>
+</div>

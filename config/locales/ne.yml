@@ -91,3 +91,84 @@ ne:
         rejected: "यो फाइल प्रयोग गर्न मिल्ने फोटो होइन।"
         tooLarge: "यो फोटो १२ MB भन्दा ठूलो छ।"
         tooMany: "बढीमा १५ फोटो थप्न सकिन्छ।"
+  listings:
+    kinds:
+      room: "कोठा"
+      flat: "फ्ल्याट"
+      apartment: "अपार्टमेन्ट"
+      house: "घर"
+      building: "भवन"
+      shop: "सटर/पसल"
+      land: "जग्गा"
+    purposes:
+      rent: "भाडामा"
+      sale: "बिक्रीमा"
+    poster_types:
+      owner: "घरधनी"
+      broker: "दलाल"
+    amenities:
+      water: "पानी"
+      bike_parking: "बाइक पार्किङ"
+      car_parking: "कार पार्किङ"
+      wifi: "वाइफाइ"
+      attached_bathroom: "एट्याच बाथरुम"
+      kitchen: "भान्सा"
+      furnished: "फर्निस्ड"
+      balcony: "बार्दली"
+      sunny: "घाम लाग्ने"
+      pets: "घरपालुवा जनावर राख्न मिल्ने"
+    new:
+      title: "पोस्ट गर्नुहोस्"
+      heading: "पोस्ट गर्नुहोस्"
+      body: "निःशुल्क। ३० दिनसम्म देखिन्छ, नवीकरण गर्न सकिन्छ।"
+    create:
+      created: "तपाईंको पोस्ट प्रकाशित भयो। फोटो देखिन एक मिनेट लाग्न सक्छ।"
+    form:
+      errors_heading: "यी कुरा मिलाएर फेरि पोस्ट गर्नुहोस्:"
+      purpose: "भाडामा दिने कि बेच्ने?"
+      kind: "के हो?"
+      title_placeholder: "बानेश्वर चोक नजिक एट्याच बाथरुमसहित घाम लाग्ने कोठा"
+      price_hint: "मासिक भाडा, वा पूरा बिक्री मूल्य।"
+      area_prompt: "ठाउँ छान्नुहोस्"
+      size_hint: "जग्गा र घरका लागि। १ रोपनी = १६ आना।"
+      pin: "नक्सामा ठाउँ"
+      pin_hint: "नक्सामा ठाउँ भएको स्थानमा थिच्नुहोस्, वा आफ्नो लोकेसन प्रयोग गर्नुहोस्।"
+      use_location: "मेरो लोकेसन प्रयोग गर्नुहोस्"
+      pin_privacy: "सार्वजनिक नक्सामा करिब १०० मिटर टाढाको बिन्दु देखिन्छ। ठ्याक्कै स्थान तपाईंको नम्बर माग्ने साइन इन गरेका व्यक्तिलाई मात्र देखिन्छ।"
+      amenities: "के के सुविधा छ?"
+      description_placeholder: "तला, बाटो, पानीको व्यवस्था, कसलाई उपयुक्त, नियमहरू…"
+      poster_type: "को पोस्ट गर्दै हुनुहुन्छ?"
+      poster_type_hints:
+        owner: "यो ठाउँ मेरो हो वा म यहीँ बस्छु।"
+        broker: "म दलाल हुँ र शुल्क लिन सक्छु। भाडावालले यो देख्छन्।"
+      submit_new: "पोस्ट गर्नुहोस्"
+      submit_edit: "परिवर्तन सेभ गर्नुहोस्"
+  activerecord:
+    models:
+      listing: "पोस्ट"
+    attributes:
+      listing:
+        kind: "प्रकार"
+        purpose: "भाडा वा बिक्री"
+        poster_type: "घरधनी वा दलाल"
+        title: "शीर्षक"
+        description: "विवरण"
+        price_npr: "मूल्य"
+        bedrooms: "सुत्ने कोठा"
+        size_aana: "क्षेत्रफल (आना)"
+        area: "ठाउँ"
+        area_id: "ठाउँ"
+        location: "नक्साको स्थान"
+        public_location: "नक्साको स्थान"
+        photos: "फोटो"
+        amenities: "सुविधा"
+    errors:
+      models:
+        listing:
+          attributes:
+            location:
+              outside_valley: "काठमाडौं उपत्यकाभित्र हुनुपर्छ"
+            photos:
+              too_few: "कम्तीमा एउटा फोटो चाहिन्छ"
+              too_many: "बढीमा %{count} वटा हुन सक्छ"
+          listing_limit: "तपाईंका %{count} वटा सक्रिय पोस्ट छन्, यो नै अधिकतम हो। पहिले एउटालाई 'लिइसकियो' भनी चिन्ह लगाउनुहोस्।"

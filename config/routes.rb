@@ -21,6 +21,12 @@ Rails.application.routes.draw do
     resource :processing, only: :create, module: :photos
   end
 
+  namespace :api, defaults: { format: :json } do
+    namespace :v1 do
+      resource :search, only: :show
+    end
+  end
+
   # "/" picks a language and redirects. Every public page lives under /ne or /en,
   # so a CDN never serves one language to someone who asked for the other.
   root "locale_redirects#show"
@@ -30,5 +36,7 @@ Rails.application.routes.draw do
 
     resource :verification, only: %i[new create]
     resource :session, only: %i[new create destroy]
+
+    resources :listings, only: %i[show new create]
   end
 end

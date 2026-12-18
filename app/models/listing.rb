@@ -29,11 +29,72 @@ class Listing < ApplicationRecord
   validates :bedrooms, numericality: { only_integer: true, in: 0..50 }, allow_nil: true
   validates :size_aana, numericality: { greater_than: 0, less_than: 100_000 }, allow_nil: true
   validates :location, :public_location, presence: true
+  validate :pin_in_valley
+  validate :photo_count
+  validate :within_active_listing_limit, if: -> { active? && (new_record? || status_changed?) }
 
   before_validation :shift_public_location, if: :location_changed?
   before_validation :set_publication_dates, on: :create
+  after_save :sync_photos, if: -> { @photo_ids }
+
+  # The map pin, as the form sends it.
+  def lat = location&.y
+  def lng = location&.x
+
+  def pin=(coordinates)
+    lat, lng = coordinates.values_at(:lat, :lng).map { |value| Float(value, exception: false) }
+    self.location = (Geo.point(lat:, lng:) if lat && lng)
+  end
+
+  # Attaches the owner's own photos in the order given. Photos belonging to
+  # someone else, or already on another listing, are ignored. Applied after save,
+  # so a form that fails validation changes nothing.
+  def photo_ids=(ids)
+    @photo_ids = Array(ids).compact_blank.map(&:to_i).uniq.first(MAX_PHOTOS + 1)
+  end
+
+  def cover_photo
+    photos.find(&:ready?)
+  end
+
+  def visible_to_public?
+    active? && expires_at.future?
+  end
 
   private
+    def pin_in_valley
+      return if location.nil? || Geo.in_valley?(lat:, lng:)
+
+      errors.add(:location, :outside_valley)
+    end
+
+    def photo_count
+      count = @photo_ids ? allowed_photo_ids.size : photos.size
+      errors.add(:photos, :too_few) if count.zero?
+      errors.add(:photos, :too_many, count: MAX_PHOTOS) if count > MAX_PHOTOS
+    end
+
+    def within_active_listing_limit
+      others = user.listings.active.where.not(id:).count
+      errors.add(:base, :listing_limit, count: user.listing_limit) if others >= user.listing_limit
+    end
+
+    def allowed_photo_ids
+      return [] unless user
+
+      allowed = user.photos.where(id: @photo_ids, listing_id: [ nil, id ].uniq).pluck(:id)
+      @photo_ids & allowed
+    end
+
+    # Photos taken out of the form are deleted with their files.
+    def sync_photos
+      keep = allowed_photo_ids
+      Photo.where(listing_id: id).where.not(id: keep).find_each(&:destroy!)
+      keep.each_with_index { |photo_id, index| Photo.where(id: photo_id).update_all(listing_id: id, position: index) }
+      @photo_ids = nil
+      photos.reset
+    end
+
     # The public point is chosen once, when the pin is set or moved, and stored.
     # Recalculating it per request would let anyone average the noise away.
     def shift_public_location

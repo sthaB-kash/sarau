@@ -91,3 +91,84 @@ en:
         rejected: "This file is not a photo we can use."
         tooLarge: "This photo is over 12 MB."
         tooMany: "You can add up to 15 photos."
+  listings:
+    kinds:
+      room: "Room"
+      flat: "Flat"
+      apartment: "Apartment"
+      house: "House"
+      building: "Building"
+      shop: "Shop"
+      land: "Land"
+    purposes:
+      rent: "For rent"
+      sale: "For sale"
+    poster_types:
+      owner: "Owner"
+      broker: "Broker"
+    amenities:
+      water: "Water"
+      bike_parking: "Bike parking"
+      car_parking: "Car parking"
+      wifi: "Wi-Fi"
+      attached_bathroom: "Attached bathroom"
+      kitchen: "Kitchen"
+      furnished: "Furnished"
+      balcony: "Balcony"
+      sunny: "Sunny"
+      pets: "Pets allowed"
+    new:
+      title: "Post a listing"
+      heading: "Post a listing"
+      body: "Free. It stays up for 30 days and you can renew it."
+    create:
+      created: "Your listing is live. Photos can take a minute to appear."
+    form:
+      errors_heading: "Please fix these and post again:"
+      purpose: "Rent out or sell?"
+      kind: "What is it?"
+      title_placeholder: "Sunny room with attached bathroom near Baneshwor Chowk"
+      price_hint: "Monthly rent, or the full sale price."
+      area_prompt: "Choose an area"
+      size_hint: "For land and houses. 1 ropani = 16 aana."
+      pin: "Location on the map"
+      pin_hint: "Tap the map where the place is, or use your location."
+      use_location: "Use my location"
+      pin_privacy: "The public map shows a point about 100 m away. The exact pin is shown only to signed-in people who ask for your number."
+      amenities: "What does it have?"
+      description_placeholder: "Floor, road access, water supply, who it suits, rules…"
+      poster_type: "Who is posting?"
+      poster_type_hints:
+        owner: "I own this place or live in it."
+        broker: "I'm an agent and may charge a fee. Renters see this."
+      submit_new: "Post listing"
+      submit_edit: "Save changes"
+  activerecord:
+    models:
+      listing: "Listing"
+    attributes:
+      listing:
+        kind: "Type"
+        purpose: "Rent or sale"
+        poster_type: "Owner or broker"
+        title: "Title"
+        description: "Description"
+        price_npr: "Price"
+        bedrooms: "Bedrooms"
+        size_aana: "Size (aana)"
+        area: "Area"
+        area_id: "Area"
+        location: "Map pin"
+        public_location: "Map pin"
+        photos: "Photos"
+        amenities: "Amenities"
+    errors:
+      models:
+        listing:
+          attributes:
+            location:
+              outside_valley: "must be inside the Kathmandu Valley"
+            photos:
+              too_few: "need at least one photo"
+              too_many: "can be at most %{count}"
+          listing_limit: "You already have %{count} active listings, the most allowed. Mark one as taken first."
