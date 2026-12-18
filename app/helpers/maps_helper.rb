@@ -1,17 +1,16 @@
 # frozen_string_literal: true
 
-# Settings for the Leaflet map controller. The tile provider is configured by
-# MAP_TILE_URL and MAP_TILE_ATTRIBUTION. The public OpenStreetMap tile server is
-# the default for development only; its usage policy does not allow our traffic.
+# Settings for the Leaflet map controller. The tile provider comes from
+# config.x.map_tile_url and config.x.map_tile_attribution (see
+# config/application.rb); the Content Security Policy allows the same host.
 module MapsHelper
-  OSM_TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-  OSM_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-
+  # Data attributes for a map element, so every map uses the same tiles and
+  # stylesheet and callers only pass what differs (markers, centre, zoom).
   def map_data(**values)
     {
       controller: "map",
-      map_tile_url_value: ENV.fetch("MAP_TILE_URL", OSM_TILES),
-      map_attribution_value: ENV.fetch("MAP_TILE_ATTRIBUTION", OSM_ATTRIBUTION),
+      map_tile_url_value: Rails.configuration.x.map_tile_url,
+      map_attribution_value: Rails.configuration.x.map_tile_attribution,
       map_stylesheet_value: asset_path("leaflet.css")
     }.merge(values.transform_keys { |key| :"map_#{key}_value" })
   end

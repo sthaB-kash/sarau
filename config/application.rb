@@ -43,6 +43,20 @@ module Sarau
 
     config.active_job.queue_adapter = :solid_queue
 
+    # Browser features Sarau may use: location for "near me", the camera for
+    # photos. Everything else that could track or charge people is off. Set as a
+    # plain header because Rails' permissions_policy still sends the old
+    # Feature-Policy syntax, which current browsers ignore.
+    config.action_dispatch.default_headers["Permissions-Policy"] =
+      "geolocation=(self), camera=(self), fullscreen=(self), microphone=(), usb=(), payment=(), " \
+      "gyroscope=(), accelerometer=(), magnetometer=(), interest-cohort=()"
+
+    # Map tiles. The public OpenStreetMap server is for development only: its usage
+    # policy does not allow an app's traffic. Set MAP_TILE_URL to a provider in production.
+    config.x.map_tile_url = ENV.fetch("MAP_TILE_URL", "https://tile.openstreetmap.org/{z}/{x}/{y}.png")
+    config.x.map_tile_attribution = ENV.fetch("MAP_TILE_ATTRIBUTION",
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>')
+
     # Failed jobs at /admin/jobs, behind the admin sign-in instead of HTTP basic auth.
     config.mission_control.jobs.base_controller_class = "Admin::JobsBaseController"
     config.mission_control.jobs.http_basic_auth_enabled = false

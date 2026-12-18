@@ -27,14 +27,13 @@ Rails.application.configure do
   # How SMS codes are sent: see app/models/sms.rb.
   config.x.sms_delivery = :sparrow
 
-  # Assume all access to the app is happening through a SSL-terminating reverse proxy.
-  # config.assume_ssl = true
-
-  # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
-  # config.force_ssl = true
-
-  # Skip http-to-https redirect for the default health check endpoint.
-  # config.ssl_options = { redirect: { exclude: ->(request) { request.path == "/up" } } }
+  # TLS ends at kamal-proxy (and Cloudflare in front of it). Force HTTPS, send
+  # Strict-Transport-Security and mark cookies secure. The health checks stay on
+  # plain HTTP for kamal-proxy.
+  config.assume_ssl = true
+  config.force_ssl = true
+  config.ssl_options = { redirect: { exclude: ->(request) { request.path.in?(%w[/up /health]) } },
+                         hsts: { expires: 1.year, subdomains: true } }
 
   # Log to STDOUT with the current request id as a default log tag.
   config.log_tags = [ :request_id ]
@@ -79,12 +78,10 @@ Rails.application.configure do
   # Only use :id for inspections in production.
   config.active_record.attributes_for_inspect = [ :id ]
 
-  # Enable DNS rebinding protection and other `Host` header attacks.
-  # config.hosts = [
-  #   "example.com",     # Allow requests from example.com
-  #   /.*\.example\.com/ # Allow requests from subdomains like `www.example.com`
-  # ]
-  #
-  # Skip DNS rebinding protection for the default health check endpoint.
-  # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
+  # Only answer for our own domain (APP_HOST, plus www), against Host header
+  # attacks and DNS rebinding. Health checks come from kamal-proxy by IP.
+  if ENV["APP_HOST"].present?
+    config.hosts = [ ENV["APP_HOST"], "www.#{ENV["APP_HOST"]}" ]
+    config.host_authorization = { exclude: ->(request) { request.path.in?(%w[/up /health]) } }
+  end
 end
