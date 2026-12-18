@@ -1,15 +1,7 @@
-<%# Cached public pages must not contain anything about the visitor, so they show a
-    neutral link; everything else shows who is signed in. %>
-<% if public_page? || !signed_in? %>
-  <%= link_to new_verification_path,
-        class: "hidden min-h-11 items-center gap-1.5 rounded-full bg-white/10 px-4 text-sm font-semibold hover:bg-white/20 md:inline-flex" do %>
-    <%= icon(:user, css: "size-4") %>
-    <%= public_page? ? t("nav.account") : t("nav.sign_in") %>
-  <% end %>
-<% else %>
-  <%= button_to session_path, method: :delete,
-        class: "hidden min-h-11 items-center gap-1.5 rounded-full bg-white/10 px-4 text-sm font-semibold hover:bg-white/20 md:inline-flex" do %>
-    <%= icon(:user, css: "size-4") %>
-    <%= t("nav.sign_out") %>
-  <% end %>
+<%# Same for every visitor, so cached pages can include it. The account page
+    asks visitors who are not signed in to sign in. %>
+<%= link_to account_path,
+      class: "hidden min-h-11 items-center gap-1.5 rounded-full bg-white/10 px-4 text-sm font-semibold hover:bg-white/20 md:inline-flex" do %>
+  <%= icon(:user, css: "size-4") %>
+  <%= t("nav.account") %>
 <% end %>

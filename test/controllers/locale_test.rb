@@ -34,7 +34,7 @@ class LocaleTest < ActionDispatch::IntegrationTest
 
   test "links stay in the page's language and the switch points to the other one" do
     get home_path(locale: "en")
-    assert_select "a[href='/en/verification/new']"
+    assert_select "a[href='/en/account']"
     assert_select "a[hreflang=ne][href='/ne']"
   end
 

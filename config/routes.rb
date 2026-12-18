@@ -46,8 +46,14 @@ Rails.application.routes.draw do
     get "safety", to: "pages#show", page: "safety", as: :safety_page
     resources :favorites, only: :index
 
-    resources :listings, only: %i[show new create] do
+    resource :account, only: %i[show update destroy] do
+      resources :listings, only: :index, module: :accounts
+    end
+
+    resources :listings, except: :index do
       scope module: :listings do
+        resource :renewal, only: :create
+        resource :closure, only: :create
         resource :map, only: :show
         resource :actions, only: :show
         resource :contact, only: :create

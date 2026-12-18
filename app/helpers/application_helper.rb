@@ -24,8 +24,8 @@ module ApplicationHelper
     [ title.presence, t("app.name") ].compact.join(" | ")
   end
 
-  # Where the account tab goes. Until the account page exists, sign-in.
+  # The account tab. Signed-out visitors are sent to sign in from there.
   def account_tab_path
-    new_verification_path
+    account_path
   end
 end

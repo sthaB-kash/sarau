@@ -1,0 +1,44 @@
+<% content_for :title, t(".title") %>
+
+<div class="mx-auto max-w-lg">
+  <h1 class="text-3xl font-extrabold text-ink-900"><%= t(".heading") %></h1>
+  <p class="mt-1 text-muted-600"><%= t(".signed_in_as", phone: PhoneNumber.local(@user.phone)) %></p>
+
+  <nav class="mt-6 grid grid-cols-2 gap-3">
+    <%= link_to account_listings_path, class: "panel flex min-h-20 flex-col justify-center gap-1 hover:border-ink-300" do %>
+      <%= icon(:home, css: "size-6 text-ink-700") %>
+      <span class="font-semibold text-ink-900"><%= t("nav.my_listings") %></span>
+    <% end %>
+    <%= link_to favorites_path, class: "panel flex min-h-20 flex-col justify-center gap-1 hover:border-ink-300" do %>
+      <%= icon(:heart, css: "size-6 text-ink-700") %>
+      <span class="font-semibold text-ink-900"><%= t("nav.saved") %></span>
+    <% end %>
+  </nav>
+
+  <%= form_with model: @user, url: account_path, method: :patch, class: "mt-8 space-y-3" do |form| %>
+    <div>
+      <%= form.label :name, t(".name"), class: "field-label" %>
+      <%= form.text_field :name, class: "field-input", maxlength: 60, autocomplete: "name" %>
+      <p class="field-hint"><%= t(".name_hint") %></p>
+      <% @user.errors.full_messages_for(:name).each do |message| %>
+        <p class="field-error"><%= message %></p>
+      <% end %>
+    </div>
+    <%= form.button t(".save"), class: "btn btn-primary" %>
+  <% end %>
+
+  <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+    <%= link_to t("footer.safety"), safety_page_path, class: "link" %>
+    <%= link_to t("footer.terms"), terms_page_path, class: "link" %>
+    <%= link_to t("footer.privacy"), privacy_page_path, class: "link" %>
+  </div>
+
+  <%= button_to t("nav.sign_out"), session_path, method: :delete, class: "btn btn-quiet mt-8 w-full" %>
+
+  <section class="mt-10 rounded-card border border-error-600/30 bg-error-50 p-5">
+    <h2 class="text-lg font-extrabold text-error-700"><%= t(".delete_heading") %></h2>
+    <p class="mt-1 text-sm text-ink-950"><%= t(".delete_body") %></p>
+    <%= button_to t(".delete"), account_path, method: :delete, class: "btn btn-danger mt-4 w-full",
+          form: { data: { turbo_confirm: t(".delete_confirm") } } %>
+  </section>
+</div>

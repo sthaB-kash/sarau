@@ -41,6 +41,18 @@ class User < ApplicationRecord
     end
   end
 
+  # Deletes the account with its listings, photos (and their files), sessions,
+  # saved listings and phone number. Kept, without the phone number: reports
+  # they filed (reporter set to null), the audit log, and a digest of the number
+  # if they were banned, so a ban cannot be dodged by deleting the account.
+  def delete_account
+    transaction do
+      BannedPhone.ban(phone, reason: "Banned account deleted") if banned?
+      PhoneVerification.for_phone(phone).delete_all
+      destroy!
+    end
+  end
+
   def staff?
     moderator? || admin?
   end
