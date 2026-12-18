@@ -28,6 +28,11 @@ photos_public:
   public: true
   upload:
     cache_control: "public, max-age=31536000, immutable"
+
+# Private. Daily database dumps, kept 14 days. See app/models/database_backup.rb.
+backups:
+  <<: *r2
+  bucket: <%= ENV.fetch("R2_BACKUPS_BUCKET", "sarau-backups") %>
 <% elsif Rails.env.test? %>
 originals:
   service: Disk
@@ -36,6 +41,10 @@ originals:
 photos_public:
   service: FlatDisk
   root: <%= Rails.root.join("tmp/storage/photos_public") %>
+
+backups:
+  service: Disk
+  root: <%= Rails.root.join("tmp/storage/backups") %>
 <% else %>
 originals:
   service: Disk
@@ -44,4 +53,8 @@ originals:
 photos_public:
   service: FlatDisk
   root: <%= Rails.root.join("public/photos") %>
+
+backups:
+  service: Disk
+  root: <%= Rails.root.join("storage/backups") %>
 <% end %>

@@ -15,6 +15,12 @@ production: &production
   data_cleanup:
     class: DataCleanupJob
     schedule: every day at 3am Asia/Kathmandu
+  database_backup:
+    class: DatabaseBackupJob
+    schedule: every day at 3:30am Asia/Kathmandu
+  database_restore_check:
+    class: DatabaseRestoreCheckJob
+    schedule: every sunday at 5am Asia/Kathmandu
 
 development:
   <<: *production
