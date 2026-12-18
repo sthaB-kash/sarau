@@ -73,6 +73,30 @@ class Listing < ApplicationRecord
     update(status: :active, expires_at: LIFETIME.from_now, expiry_reminded_at: nil)
   end
 
+  # Moderation. Each takes the moderator and a reason, and is recorded in the
+  # audit log in the same transaction.
+  def hide_by(moderator, reason:)
+    transaction do
+      update!(status: :hidden)
+      reports.open.update_all(status: "actioned", resolved_by_id: moderator.id, resolved_at: Time.current)
+      AdminAction.record(actor: moderator, action: "hide_listing", target: self, reason:)
+    end
+  end
+
+  def restore_by(moderator, reason:)
+    transaction do
+      update!(status: expired_by_date? ? :expired : :active)
+      AdminAction.record(actor: moderator, action: "restore_listing", target: self, reason:)
+    end
+  end
+
+  def dismiss_reports_by(moderator, reason:)
+    transaction do
+      count = reports.open.update_all(status: "dismissed", resolved_by_id: moderator.id, resolved_at: Time.current)
+      AdminAction.record(actor: moderator, action: "dismiss_report", target: self, reason:, metadata: { reports: count })
+    end
+  end
+
   # The owner found someone: off the search at once, but kept for their records.
   def mark_taken
     update(status: :taken)

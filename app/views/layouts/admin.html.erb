@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Admin" %> · Sarau admin</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex">
+    <%= csrf_meta_tags %>
+    <%= stylesheet_link_tag :app %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-dvh bg-muted-50 text-ink-950">
+    <header class="bg-ink-950 text-white">
+      <nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 text-sm font-semibold">
+        <span class="text-base font-extrabold">Sarau admin</span>
+        <%= link_to "Dashboard", admin_root_path, class: "hover:underline" if current_user.admin? %>
+        <%= link_to "Moderation queue", admin_moderation_path, class: "hover:underline" %>
+        <%= link_to "Listings", admin_listings_path, class: "hover:underline" %>
+        <%= link_to "Reports", admin_reports_path, class: "hover:underline" %>
+        <% if current_user.admin? %>
+          <%= link_to "Users", admin_users_path, class: "hover:underline" %>
+          <%= link_to "Audit log", admin_admin_actions_path, class: "hover:underline" %>
+          <%= link_to "Failed jobs", "/admin/jobs", class: "hover:underline" %>
+        <% end %>
+        <span class="ms-auto text-white/70"><%= current_user.display_name %> (<%= current_user.role %>)</span>
+      </nav>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-6">
+      <% flash.each do |type, message| %>
+        <p class="mb-4 rounded-2xl px-4 py-3 font-semibold <%= type.to_s == "alert" ? "bg-error-50 text-error-700" : "bg-success-50 text-success-700" %>" role="status"><%= message %></p>
+      <% end %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

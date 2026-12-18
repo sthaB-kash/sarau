@@ -1,0 +1,42 @@
+<% content_for :title, "Dashboard" %>
+<% totals = DashboardStats.new.totals %>
+
+<h1 class="text-2xl font-extrabold text-ink-900">Dashboard</h1>
+<p class="text-sm text-muted-600">Numbers refresh every 10 minutes. Days are in Nepal time.</p>
+
+<dl class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+  <div class="panel"><dt class="text-sm text-muted-600">Listings in search</dt><dd class="text-2xl font-extrabold"><%= number_with_delimiter(totals[:active_listings]) %></dd></div>
+  <div class="panel"><dt class="text-sm text-muted-600">Open reports</dt><dd class="text-2xl font-extrabold"><%= link_to number_with_delimiter(totals[:open_reports]), admin_moderation_path, class: "link" %></dd></div>
+  <div class="panel"><dt class="text-sm text-muted-600">Users</dt><dd class="text-2xl font-extrabold"><%= number_with_delimiter(totals[:users]) %></dd></div>
+  <div class="panel">
+    <dt class="text-sm text-muted-600">SMS today (live)</dt>
+    <dd class="text-2xl font-extrabold <%= "text-error-700" if @sms_today >= @sms_budget * 0.8 %>"><%= @sms_today %> <span class="text-base font-semibold text-muted-600">of <%= @sms_budget %></span></dd>
+  </div>
+</dl>
+
+<div class="panel mt-6 overflow-x-auto p-0">
+  <table class="w-full text-end text-sm">
+    <thead class="bg-muted-100 text-muted-700">
+      <tr>
+        <th scope="col" class="px-4 py-2 text-start">Day</th>
+        <th scope="col" class="px-4 py-2">New listings</th>
+        <th scope="col" class="px-4 py-2">New users</th>
+        <th scope="col" class="px-4 py-2">Contacts shown</th>
+        <th scope="col" class="px-4 py-2">SMS sent</th>
+        <th scope="col" class="px-4 py-2">Reports</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-muted-200 tabular-nums">
+      <% @stats.each do |day| %>
+        <tr>
+          <th scope="row" class="px-4 py-2 text-start font-semibold"><%= day.date.strftime("%a %-d %b") %></th>
+          <td class="px-4 py-2"><%= day.new_listings %></td>
+          <td class="px-4 py-2"><%= day.new_users %></td>
+          <td class="px-4 py-2"><%= day.contact_reveals %></td>
+          <td class="px-4 py-2"><%= day.sms_sent %></td>
+          <td class="px-4 py-2"><%= day.reports_filed %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

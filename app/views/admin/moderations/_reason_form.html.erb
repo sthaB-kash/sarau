@@ -1,0 +1,10 @@
+<%# One moderation action with the reason the audit log needs. %>
+<%= form_with url:, method:, class: "flex flex-wrap items-end gap-2" do |form| %>
+  <%= form.label :reason, "Reason", class: "sr-only" %>
+  <%= form.text_field :reason, required: true, placeholder: "Reason (for the audit log)", class: "field-input min-h-11 flex-1 text-sm" %>
+  <% if local_assigns[:limit] %>
+    <%= form.label :listing_limit, "New limit", class: "sr-only" %>
+    <%= form.number_field :listing_limit, value: limit, min: 0, max: 500, class: "field-input min-h-11 w-24 text-sm" %>
+  <% end %>
+  <%= form.button label, class: "btn #{style} min-h-11 px-4 text-sm" %>
+<% end %>

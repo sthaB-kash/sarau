@@ -42,5 +42,9 @@ module Sarau
     config.active_storage.queues.purge = :default
 
     config.active_job.queue_adapter = :solid_queue
+
+    # Failed jobs at /admin/jobs, behind the admin sign-in instead of HTTP basic auth.
+    config.mission_control.jobs.base_controller_class = "Admin::JobsBaseController"
+    config.mission_control.jobs.http_basic_auth_enabled = false
   end
 end

@@ -76,3 +76,9 @@ gem "activerecord-postgis-adapter", "~> 11.1"
 
 # Authorization policies [https://github.com/varvet/pundit]
 gem "pundit", "~> 2.5"
+
+# Admin panel at /admin [https://github.com/thoughtbot/administrate] (1.0 supports Rails < 9)
+gem "administrate", "~> 1.0"
+
+# Failed background jobs, for admins only [https://github.com/rails/mission_control-jobs]
+gem "mission_control-jobs", "~> 1.3"

@@ -30,6 +30,27 @@ Rails.application.routes.draw do
     end
   end
 
+  # Staff only, English only, never cached. See StaffOnly.
+  namespace :admin do
+    root "dashboards#show"
+    resource :moderation, only: :show
+    resources :listings, only: %i[index show] do
+      scope module: :listings do
+        resource :hiding, only: %i[create destroy]
+        resource :report_dismissal, only: :create
+      end
+    end
+    resources :reports, only: %i[index show]
+    resources :users, only: %i[index show edit update] do
+      scope module: :users do
+        resource :ban, only: %i[create destroy]
+        resource :listing_limit, only: :update
+      end
+    end
+    resources :admin_actions, only: %i[index show]
+    mount MissionControl::Jobs::Engine, at: "/jobs"
+  end
+
   # "/" picks a language and redirects. Every public page lives under /ne or /en,
   # so a CDN never serves one language to someone who asked for the other.
   root "locale_redirects#show"

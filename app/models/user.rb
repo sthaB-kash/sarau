@@ -11,6 +11,7 @@ class User < ApplicationRecord
   has_many :favorites, dependent: :delete_all
   has_many :favorite_listings, through: :favorites, source: :listing
   has_many :contact_reveals, dependent: :delete_all
+  has_many :reports_filed, class_name: "Report", foreign_key: :reporter_id, inverse_of: :reporter, dependent: :nullify
 
   normalizes :phone, with: ->(phone) { PhoneNumber.normalize(phone) || phone }
   normalizes :name, with: ->(name) { name.squish.presence }
@@ -50,6 +51,49 @@ class User < ApplicationRecord
       BannedPhone.ban(phone, reason: "Banned account deleted") if banned?
       PhoneVerification.for_phone(phone).delete_all
       destroy!
+    end
+  end
+
+  # Blocks the user: hides their live listings, closes their open reports,
+  # signs them out everywhere and remembers the number so they cannot sign up
+  # again.
+  def ban_by(admin, reason:)
+    transaction do
+      update!(banned_at: Time.current)
+      BannedPhone.ban(phone, reason:)
+      Report.open.where(listing_id: listings.select(:id))
+            .update_all(status: "actioned", resolved_by_id: admin.id, resolved_at: Time.current)
+      listings.where(status: %w[active expired]).update_all(status: "hidden", updated_at: Time.current)
+      sessions.delete_all
+      AdminAction.record(actor: admin, action: "ban_user", target: self, reason:)
+    end
+  end
+
+  # Lets the user sign in again. Their listings stay hidden until a moderator
+  # restores them one by one.
+  def unban_by(admin, reason:)
+    transaction do
+      update!(banned_at: nil)
+      BannedPhone.unban(phone)
+      AdminAction.record(actor: admin, action: "unban_user", target: self, reason:)
+    end
+  end
+
+  def change_listing_limit_by(moderator, limit:, reason:)
+    transaction do
+      previous = listing_limit
+      update!(listing_limit: limit)
+      AdminAction.record(actor: moderator, action: "change_listing_limit", target: self, reason:,
+                         metadata: { from: previous, to: listing_limit })
+    end
+  end
+
+  def change_role_by(admin, role:, reason:)
+    transaction do
+      previous = self.role
+      update!(role:)
+      sessions.delete_all if previous != self.role # New role, new sign-in with the right lifetime.
+      AdminAction.record(actor: admin, action: "change_role", target: self, reason:, metadata: { from: previous, to: self.role })
     end
   end
 

@@ -1,0 +1,11 @@
+<%# Administrate's sidebar, with Sarau's own admin pages first. %>
+<nav class="navigation">
+  <%= link_to "Dashboard", admin_root_path, class: "navigation__link" if current_user.admin? %>
+  <%= link_to "Moderation queue", admin_moderation_path, class: "navigation__link" %>
+  <% Administrate::Namespace.new(namespace).resources_with_index_route.each do |resource| %>
+    <%= link_to display_resource_name(resource), resource_index_route(resource),
+          class: "navigation__link navigation__link--#{nav_link_state(resource)}" if accessible_action?(model_from_resource(resource), :index) %>
+  <% end %>
+  <%= link_to "Failed jobs", "/admin/jobs", class: "navigation__link" if current_user.admin? %>
+  <%= link_to "Back to Sarau", home_path(locale: "en"), class: "navigation__link" %>
+</nav>

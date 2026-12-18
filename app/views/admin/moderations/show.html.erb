@@ -1,0 +1,67 @@
+<% content_for :title, "Moderation queue" %>
+
+<h1 class="text-2xl font-extrabold text-ink-900">Moderation queue</h1>
+<p class="text-sm text-muted-600">Reported listings, most reports first, then oldest first.</p>
+
+<% if @listings.empty? %>
+  <p class="panel mt-6 text-center font-semibold">Nothing to review.</p>
+<% end %>
+
+<div class="mt-6 space-y-6">
+  <% @listings.each do |listing| %>
+    <% owner = listing.user %>
+    <article class="panel space-y-4" id="<%= dom_id(listing) %>">
+      <header class="flex flex-wrap items-baseline gap-x-3">
+        <h2 class="text-lg font-extrabold"><%= link_to "##{listing.id} #{listing.title}", admin_listing_path(listing), class: "hover:underline" %></h2>
+        <span class="rounded-full bg-error-50 px-3 py-0.5 text-sm font-extrabold text-error-700"><%= pluralize(listing.open_reports_count, "open report") %></span>
+        <span class="text-sm text-muted-600"><%= listing.status %>, <%= listing.kind %> in <%= listing.area.name_en %>, Rs <%= number_with_delimiter(listing.price_npr) %>, <%= listing.poster_type %></span>
+      </header>
+
+      <div class="flex gap-2 overflow-x-auto">
+        <% listing.photos.select(&:ready?).each do |photo| %>
+          <img src="<%= photo.url(400) %>" alt="Photo <%= photo.position + 1 %>" loading="lazy" class="h-28 rounded-xl object-cover">
+        <% end %>
+      </div>
+
+      <p class="max-w-prose text-sm"><%= listing.description %></p>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <section>
+          <h3 class="font-bold">Reports</h3>
+          <ul class="mt-1 space-y-1 text-sm">
+            <% listing.reports.select(&:open?).each do |report| %>
+              <li><strong><%= report.reason.humanize %></strong> <%= report.details %> <span class="text-muted-600">(<%= time_ago_in_words(report.created_at) %> ago, by <%= report.reporter&.display_name || "deleted user" %>)</span></li>
+            <% end %>
+          </ul>
+        </section>
+        <section>
+          <h3 class="font-bold">Owner: <%= owner.display_name %> <%= "(banned)" if owner.banned? %></h3>
+          <p class="text-sm text-muted-700">
+            <%= owner.phone %>, joined <%= time_ago_in_words(owner.created_at) %> ago,
+            <%= pluralize(owner.listings.size, "listing") %> (<%= owner.listings.count(&:hidden?) %> hidden), limit <%= owner.listing_limit %>
+          </p>
+          <ul class="mt-1 space-y-1 text-sm">
+            <% Array(@owner_history[owner.id]).first(5).each do |action| %>
+              <li><%= action.created_at.to_date %>: <%= action.action.humanize %> by <%= action.actor_label %> (<%= action.reason %>)</li>
+            <% end %>
+          </ul>
+        </section>
+      </div>
+
+      <div class="grid gap-3 border-t border-muted-200 pt-4 lg:grid-cols-2">
+        <%= render "admin/moderations/reason_form", url: admin_listing_hiding_path(listing), method: :post, label: "Hide listing", style: "btn-danger" unless listing.hidden? %>
+        <%= render "admin/moderations/reason_form", url: admin_listing_hiding_path(listing), method: :delete, label: "Restore listing", style: "btn-quiet" if listing.hidden? %>
+        <%= render "admin/moderations/reason_form", url: admin_listing_report_dismissal_path(listing), method: :post, label: "Dismiss reports", style: "btn-quiet" %>
+        <%= render "admin/moderations/reason_form", url: admin_user_listing_limit_path(owner), method: :patch, label: "Set listing limit", style: "btn-quiet", limit: owner.listing_limit %>
+        <% if current_user.admin? && !owner.staff? && !owner.banned? %>
+          <%= render "admin/moderations/reason_form", url: admin_user_ban_path(owner), method: :post, label: "Ban owner", style: "btn-danger" %>
+        <% end %>
+      </div>
+    </article>
+  <% end %>
+</div>
+
+<nav class="mt-6 flex justify-between">
+  <%= link_to "Previous", admin_moderation_path(page: @page - 1), class: "btn btn-quiet" if @page > 1 %>
+  <%= link_to "Next", admin_moderation_path(page: @page + 1), class: "btn btn-quiet ms-auto" if @next_page %>
+</nav>
