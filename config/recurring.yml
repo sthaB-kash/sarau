@@ -6,6 +6,15 @@ production: &production
   unattached_photos_cleanup:
     class: UnattachedPhotosCleanupJob
     schedule: every hour at minute 20
+  listing_expiry:
+    class: ListingExpiryJob
+    schedule: every hour at minute 5
+  listing_expiry_reminders:
+    class: ListingExpiryReminderJob
+    schedule: every day at 10am Asia/Kathmandu
+  data_cleanup:
+    class: DataCleanupJob
+    schedule: every day at 3am Asia/Kathmandu
 
 development:
   <<: *production

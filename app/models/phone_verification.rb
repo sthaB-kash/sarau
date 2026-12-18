@@ -73,5 +73,5 @@ class PhoneVerification < ApplicationRecord
     KeyedDigest.hexdigest("sms code", "#{phone}:#{code}")
   end
 
-  private_class_method :delivery_error, :consume_global_budget
+  private_class_method :delivery_error
 end
