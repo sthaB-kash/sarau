@@ -1,22 +1,24 @@
 {
-  "name": "Sarau",
-  "icons": [
-    {
-      "src": "/icon.png",
-      "type": "image/png",
-      "sizes": "512x512"
-    },
-    {
-      "src": "/icon.png",
-      "type": "image/png",
-      "sizes": "512x512",
-      "purpose": "maskable"
-    }
-  ],
+  "id": "/",
+  "name": "Sarau सरौं",
+  "short_name": "Sarau",
+  "description": "<%= j t("app.description", locale: :en) %>",
+  "lang": "ne",
   "start_url": "/",
-  "display": "standalone",
   "scope": "/",
-  "description": "Sarau.",
-  "theme_color": "red",
-  "background_color": "red"
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f8fb",
+  "theme_color": "#1f1a4f",
+  "categories": ["lifestyle", "shopping"],
+  "icons": [
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" },
+    { "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "कोठा खोज्नुहोस्", "short_name": "खोज", "url": "/ne/search", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "पोस्ट गर्नुहोस्", "short_name": "पोस्ट", "url": "/ne/listings/new", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
 }

@@ -51,6 +51,10 @@ Rails.application.routes.draw do
     mount MissionControl::Jobs::Engine, at: "/jobs"
   end
 
+  # Installable app: manifest and service worker, outside the language scope.
+  get "manifest.json" => "rails/pwa#manifest", as: :pwa_manifest
+  get "service-worker.js" => "rails/pwa#service_worker", as: :pwa_service_worker
+
   # "/" picks a language and redirects. Every public page lives under /ne or /en,
   # so a CDN never serves one language to someone who asked for the other.
   root "locale_redirects#show"
