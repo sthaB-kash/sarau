@@ -16,12 +16,27 @@ module Sarau
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     config.autoload_lib(ignore: %w[assets tasks])
 
-    # Configuration for the application, engines, and railties goes here.
-    #
-    # These settings can be overridden in specific environments using the files
-    # in config/environments, which are processed later.
-    #
-    # config.time_zone = "Central Time (US & Canada)"
-    # config.eager_load_paths << Rails.root.join("extras")
+    config.time_zone = "Asia/Kathmandu"
+
+    # PostGIS columns, the public_listings view and the audit-log trigger cannot be
+    # described in schema.rb, so the schema is kept as SQL.
+    config.active_record.schema_format = :sql
+
+    # Nepali first; every public URL carries its language (/ne/..., /en/...).
+    config.i18n.available_locales = %i[ne en]
+    config.i18n.default_locale = :ne
+    config.i18n.fallbacks = [ :en ]
+    config.i18n.load_path += Dir[Rails.root.join("config/locales/**/*.yml")]
+
+    # Active Storage's built-in routes include a direct-upload endpoint that anyone
+    # can call. We draw only the routes we need in config/routes.rb and serve
+    # photos straight from the CDN.
+    config.active_storage.draw_routes = false
+    # Signed upload URLs only need to live long enough to start an upload.
+    config.active_storage.service_urls_expire_in = 10.minutes
+    # Photos are resized by our own job, never on request.
+    config.active_storage.variant_processor = :vips
+
+    config.active_job.queue_adapter = :solid_queue
   end
 end
