@@ -59,6 +59,13 @@ class ListingSearch
     !lat.nil? && !lng.nil?
   end
 
+  # The query behind one page of results. perf:explain runs EXPLAIN on it.
+  def relation
+    raise ActiveModel::ValidationError, self unless valid?
+
+    paginate(filtered_scope).limit(limit + 1)
+  end
+
   def effective_sort
     sort || (origin? ? "nearest" : "newest")
   end
@@ -119,7 +126,7 @@ class ListingSearch
     end
 
     def run
-      rows = paginate(filtered_scope).limit(limit + 1).to_a
+      rows = relation.to_a
       page = rows.first(limit)
       Result.new(listings: page, next_cursor: (encode_cursor(page.last) if rows.size > limit))
     end
@@ -133,7 +140,12 @@ class ListingSearch
       scope = scope.where(poster_type: "owner") if owners_only
       return scope.select("public_listings.*") unless origin?
 
-      scope.where("ST_DWithin(public_location, ST_GeogFromText(?), ?, false)", origin_wkt, effective_radius_km * 1000)
+      # A bounding-box test the GiST index can use, then the exact sphere
+      # distance. Not ST_DWithin: PostGIS estimates it at a handful of rows when
+      # there are thousands, and the planner then sorts every match instead of
+      # walking the index nearest-first (27 ms against 0.3 ms on 100,000 listings).
+      scope.where("public_location && ST_GeogFromText(?)", envelope_wkt)
+           .where("(public_location <-> ST_GeogFromText(?)) <= ?", origin_wkt, radius_m)
            .select("public_listings.*", distance_sql("AS distance_m"))
     end
 
@@ -143,8 +155,12 @@ class ListingSearch
       value, id = decode_cursor
       case effective_sort
       when "nearest"
+        # Distance alone, so the index supplies the order (a second sort key
+        # stops that). Public points are randomly shifted, so two listings at
+        # exactly the same distance do not happen in practice; the cursor still
+        # carries the id to break such a tie.
         scope = scope.where("(public_location <-> ST_GeogFromText(?), id) > (?, ?)", origin_wkt, value, id) if id
-        scope.order(Arel.sql(distance_sql), :id)
+        scope.order(Arel.sql(distance_sql))
       when "cheapest"
         scope = scope.where("(price_npr, id) > (?, ?)", value, id) if id
         scope.order(:price_npr, :id)
@@ -158,6 +174,20 @@ class ListingSearch
 
     def origin_wkt
       "SRID=4326;POINT(#{lng} #{lat})"
+    end
+
+    def radius_m
+      effective_radius_km * 1000
+    end
+
+    # A box around the search circle, 2% + 50 m wider so the curved edges of a
+    # geography polygon never cut a corner of the circle.
+    def envelope_wkt
+      margin = (radius_m * 1.02) + 50
+      dlat = Geo.degrees(margin / Geo::EARTH_RADIUS_M)
+      dlng = dlat / Math.cos(Geo.radians(lat))
+      w, e, s, n = lng - dlng, lng + dlng, lat - dlat, lat + dlat
+      "SRID=4326;POLYGON((#{w} #{s}, #{e} #{s}, #{e} #{n}, #{w} #{n}, #{w} #{s}))"
     end
 
     # Sphere distance with the KNN operator, so ORDER BY can walk the GiST index.

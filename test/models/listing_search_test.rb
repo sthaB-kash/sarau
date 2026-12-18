@@ -35,6 +35,16 @@ class ListingSearchTest < ActiveSupport::TestCase
     assert_includes ids(**BANESHWOR, radius_km: 10), listings(:bhaktapur_house).id
   end
 
+  test "the radius is a circle: diagonal listings just inside count, just outside do not" do
+    origin = { lat: 27.6915, lng: 85.3420 }
+    inside = place_at(origin, metres: 2_960, bearing: 45)
+    outside = place_at(origin, metres: 3_040, bearing: 225)
+
+    ids = ListingSearch.new(**origin, radius_km: 3, limit: 50).results.listings.map(&:id)
+    assert_includes ids, inside.id
+    assert_not_includes ids, outside.id
+  end
+
   test "only allows 1, 3, 5 or 10 km" do
     assert_raises(ActiveModel::ValidationError) { ListingSearch.new(**BANESHWOR, radius_km: 50).results }
   end
@@ -120,4 +130,22 @@ class ListingSearchTest < ActiveSupport::TestCase
       assert_not_includes ListingSearch.new(**BANESHWOR).results.listings.map(&:id), listings(:baneshwor_room).id
     end
   end
+
+  private
+    # Moves the room fixture so its public point is +metres+ from +origin+ on
+    # +bearing+ degrees, and returns a fresh copy of it.
+    def place_at(origin, metres:, bearing:)
+      d = metres / Geo::EARTH_RADIUS_M
+      b = Geo.radians(bearing)
+      lat1 = Geo.radians(origin[:lat])
+      lng1 = Geo.radians(origin[:lng])
+      lat2 = Math.asin((Math.sin(lat1) * Math.cos(d)) + (Math.cos(lat1) * Math.sin(d) * Math.cos(b)))
+      lng2 = lng1 + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(lat1), Math.cos(d) - (Math.sin(lat1) * Math.sin(lat2)))
+      point = Geo.point(lat: Geo.degrees(lat2), lng: Geo.degrees(lng2))
+      listing = listings(:baneshwor_room).dup
+      listing.title = "Placed #{bearing}"
+      listing.save!(validate: false)
+      listing.update_columns(public_location: point, location: point)
+      listing
+    end
 end
