@@ -1,0 +1,29 @@
+baneshwor_room_cover:
+  user: owner
+  listing: baneshwor_room
+  position: 0
+  status: ready
+  storage_key: listings/00000000-0000-4000-8000-000000000001
+  width: 1600
+  height: 1200
+  placeholder: "data:image/webp;base64,UklGRhYAAABXRUJQVlA4IAoAAAAwAQCdASoBAAEAAUAmJaQAA3AA/v89WAAAAA=="
+
+baneshwor_room_second:
+  user: owner
+  listing: baneshwor_room
+  position: 1
+  status: ready
+  storage_key: listings/00000000-0000-4000-8000-000000000002
+  width: 1600
+  height: 1200
+
+<% %w[baneshwor_flat koteshwor_room thamel_room bhaktapur_house koteshwor_land expired_room taken_flat hidden_room].each_with_index do |listing, index| %>
+<%= listing %>_cover:
+  user: <%= listing == "baneshwor_flat" ? "broker" : "owner" %>
+  listing: <%= listing %>
+  position: 0
+  status: ready
+  storage_key: listings/00000000-0000-4000-8000-0000000001<%= format("%02d", index) %>
+  width: 1600
+  height: 1200
+<% end %>

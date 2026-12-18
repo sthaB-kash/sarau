@@ -1,0 +1,132 @@
+# Search tests depend on these positions, so the distances below are part of the
+# fixture. The search origin used in tests is Baneshwor: 27.6915, 85.3420.
+#
+#   baneshwor_room     ~40 m     rent  room   owner   12,000  water, wifi   newest
+#   baneshwor_flat     ~1.2 km   rent  flat   broker  25,000  water
+#   koteshwor_room     ~2.1 km   rent  room   owner    8,000  bike_parking
+#   thamel_room        ~3.9 km   rent  room   owner    9,000  wifi
+#   bhaktapur_house    ~9.0 km   rent  house  owner   40,000  car_parking
+#   koteshwor_land     ~2.1 km   sale  land   owner   1.5 crore
+#   expired_room       ~100 m    rent  (active but past expires_at)
+#   taken_flat         ~200 m    rent  (taken)
+#   hidden_room        ~300 m    rent  (hidden by a moderator)
+<% defaults = "user: owner\n  poster_type: owner\n  description: Clean and quiet.\n  amenities: '{}'" %>
+baneshwor_room:
+  <%= defaults %>
+  area: baneshwor
+  kind: room
+  purpose: rent
+  title: Sunny room near Baneshwor Chowk
+  price_npr: 12000
+  amenities: "{water,wifi}"
+  location: "SRID=4326;POINT(85.34210 27.69160)"
+  public_location: "SRID=4326;POINT(85.34240 27.69180)"
+  published_at: <%= 1.day.ago.to_fs(:db) %>
+  expires_at: <%= 29.days.from_now.to_fs(:db) %>
+
+baneshwor_flat:
+  <%= defaults %>
+  user: broker
+  poster_type: broker
+  area: baneshwor
+  kind: flat
+  purpose: rent
+  title: Two bedroom flat with parking
+  price_npr: 25000
+  bedrooms: 2
+  amenities: "{water}"
+  location: "SRID=4326;POINT(85.35400 27.69300)"
+  public_location: "SRID=4326;POINT(85.35410 27.69320)"
+  published_at: <%= 2.days.ago.to_fs(:db) %>
+  expires_at: <%= 28.days.from_now.to_fs(:db) %>
+
+koteshwor_room:
+  <%= defaults %>
+  area: baneshwor
+  kind: room
+  purpose: rent
+  title: Cheap room for students in Koteshwor
+  price_npr: 8000
+  amenities: "{bike_parking}"
+  location: "SRID=4326;POINT(85.36200 27.68500)"
+  public_location: "SRID=4326;POINT(85.36210 27.68520)"
+  published_at: <%= 3.days.ago.to_fs(:db) %>
+  expires_at: <%= 27.days.from_now.to_fs(:db) %>
+
+thamel_room:
+  <%= defaults %>
+  area: thamel
+  kind: room
+  purpose: rent
+  title: Quiet room behind Thamel
+  price_npr: 9000
+  amenities: "{wifi}"
+  location: "SRID=4326;POINT(85.31230 27.71540)"
+  public_location: "SRID=4326;POINT(85.31250 27.71560)"
+  published_at: <%= 4.days.ago.to_fs(:db) %>
+  expires_at: <%= 26.days.from_now.to_fs(:db) %>
+
+bhaktapur_house:
+  <%= defaults %>
+  area: bhaktapur
+  kind: house
+  purpose: rent
+  title: Whole house in Bhaktapur
+  price_npr: 40000
+  bedrooms: 4
+  amenities: "{car_parking}"
+  location: "SRID=4326;POINT(85.42980 27.67100)"
+  public_location: "SRID=4326;POINT(85.42990 27.67120)"
+  published_at: <%= 5.days.ago.to_fs(:db) %>
+  expires_at: <%= 25.days.from_now.to_fs(:db) %>
+
+koteshwor_land:
+  <%= defaults %>
+  area: baneshwor
+  kind: land
+  purpose: sale
+  title: Four aana land near the ring road
+  price_npr: 15000000
+  size_aana: 4
+  location: "SRID=4326;POINT(85.36200 27.68500)"
+  public_location: "SRID=4326;POINT(85.36220 27.68510)"
+  published_at: <%= 2.days.ago.to_fs(:db) %>
+  expires_at: <%= 28.days.from_now.to_fs(:db) %>
+
+expired_room:
+  <%= defaults %>
+  area: baneshwor
+  kind: room
+  purpose: rent
+  title: Old room that expired
+  price_npr: 5000
+  location: "SRID=4326;POINT(85.34300 27.69200)"
+  public_location: "SRID=4326;POINT(85.34320 27.69210)"
+  published_at: <%= 31.days.ago.to_fs(:db) %>
+  expires_at: <%= 1.day.ago.to_fs(:db) %>
+
+taken_flat:
+  <%= defaults %>
+  area: baneshwor
+  kind: flat
+  purpose: rent
+  status: taken
+  title: Flat that is already taken
+  price_npr: 15000
+  location: "SRID=4326;POINT(85.34400 27.69200)"
+  public_location: "SRID=4326;POINT(85.34420 27.69210)"
+  published_at: <%= 3.days.ago.to_fs(:db) %>
+  expires_at: <%= 27.days.from_now.to_fs(:db) %>
+
+hidden_room:
+  <%= defaults %>
+  area: baneshwor
+  kind: room
+  purpose: rent
+  status: hidden
+  title: Room hidden by a moderator
+  price_npr: 6000
+  location: "SRID=4326;POINT(85.34500 27.69200)"
+  public_location: "SRID=4326;POINT(85.34520 27.69210)"
+  published_at: <%= 3.days.ago.to_fs(:db) %>
+  expires_at: <%= 27.days.from_now.to_fs(:db) %>

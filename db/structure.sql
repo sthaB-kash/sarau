@@ -445,6 +445,41 @@ ALTER SEQUENCE public.photos_id_seq OWNED BY public.photos.id;
 
 
 --
+-- Name: public_listings; Type: VIEW; Schema: public; Owner: -
+--
+
+CREATE VIEW public.public_listings AS
+ SELECT listings.id,
+    listings.kind,
+    listings.purpose,
+    listings.poster_type,
+    listings.title,
+    listings.price_npr,
+    listings.bedrooms,
+    listings.size_aana,
+    listings.amenities,
+    listings.public_location,
+    listings.published_at,
+    listings.expires_at,
+    listings.updated_at,
+    listings.area_id,
+    areas.slug AS area_slug,
+    areas.name_en AS area_name_en,
+    areas.name_ne AS area_name_ne,
+    cover.storage_key AS cover_storage_key,
+    cover.placeholder AS cover_placeholder
+   FROM ((public.listings
+     JOIN public.areas ON ((areas.id = listings.area_id)))
+     LEFT JOIN LATERAL ( SELECT photos.storage_key,
+            photos.placeholder
+           FROM public.photos
+          WHERE ((photos.listing_id = listings.id) AND ((photos.status)::text = 'ready'::text))
+          ORDER BY photos."position", photos.id
+         LIMIT 1) cover ON (true))
+  WHERE (((listings.status)::text = 'active'::text) AND (listings.expires_at > now()));
+
+
+--
 -- Name: reports; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -923,6 +958,20 @@ CREATE UNIQUE INDEX index_favorites_on_user_id_and_listing_id ON public.favorite
 
 
 --
+-- Name: index_listings_active_cheapest; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_listings_active_cheapest ON public.listings USING btree (purpose, price_npr, id) WHERE ((status)::text = 'active'::text);
+
+
+--
+-- Name: index_listings_active_newest; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_listings_active_newest ON public.listings USING btree (purpose, published_at DESC, id DESC) WHERE ((status)::text = 'active'::text);
+
+
+--
 -- Name: index_listings_active_on_expires_at; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1181,6 +1230,7 @@ ALTER TABLE ONLY public.contact_reveals
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261218200000'),
 ('20261218190201'),
 ('20261218190200'),
 ('20261218190100'),
