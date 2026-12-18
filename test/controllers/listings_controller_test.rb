@@ -22,7 +22,7 @@ class ListingsControllerTest < ActionDispatch::IntegrationTest
       post listings_path(locale: "en"), params: listing_params(photo_ids: photos.map(&:id))
     end
     listing = Listing.last
-    assert_redirected_to listing_path(listing, locale: "en")
+    assert_redirected_to account_listings_path(locale: "en")
     assert_equal photos.map(&:id), listing.photos.map(&:id)
     assert_equal [ "water" ], listing.amenities
   end

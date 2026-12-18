@@ -1,0 +1,13 @@
+<% days_left = ((listing.expires_at - Time.current) / 1.day).ceil %>
+<% if listing.hidden? %>
+  <span class="inline-flex rounded-full bg-error-50 px-3 py-0.5 text-sm font-extrabold text-error-700"><%= t("listings.statuses.hidden") %></span>
+<% elsif listing.taken? %>
+  <span class="inline-flex rounded-full bg-muted-100 px-3 py-0.5 text-sm font-extrabold text-muted-700"><%= t("listings.statuses.taken") %></span>
+<% elsif listing.expired? || days_left <= 0 %>
+  <span class="inline-flex rounded-full bg-marigold-100 px-3 py-0.5 text-sm font-extrabold text-marigold-900"><%= t("listings.statuses.expired") %></span>
+<% else %>
+  <span class="inline-flex items-center gap-1 rounded-full bg-success-50 px-3 py-0.5 text-sm font-extrabold text-success-700">
+    <%= icon(:clock, css: "size-3.5") %>
+    <%= t("accounts.listings.index.days_left", count: days_left, number: local_number(days_left)) %>
+  </span>
+<% end %>

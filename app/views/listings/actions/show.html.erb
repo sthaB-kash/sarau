@@ -4,6 +4,7 @@
   <% elsif @listing.user_id == current_user.id %>
     <div class="panel space-y-3">
       <p class="font-semibold text-ink-900"><%= t("listings.actions.yours") %></p>
+      <%= link_to t("listings.actions.manage"), account_listings_path, class: "btn btn-primary w-full", data: { turbo_frame: "_top" } %>
     </div>
   <% else %>
     <div class="panel space-y-3">

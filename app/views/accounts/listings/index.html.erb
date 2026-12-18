@@ -1,0 +1,72 @@
+<% content_for :title, t(".title") %>
+
+<div class="flex items-center justify-between gap-3">
+  <h1 class="text-3xl font-extrabold text-ink-900"><%= t(".heading") %></h1>
+  <%= link_to new_listing_path, class: "btn btn-accent" do %>
+    <%= icon(:plus) %>
+    <span class="hidden sm:inline"><%= t("home.post_cta") %></span>
+  <% end %>
+</div>
+<p class="mt-1 text-muted-600">
+  <%= t(".limit", used: local_number(@listings.count(&:active?)), limit: local_number(current_user.listing_limit)) %>
+</p>
+
+<% if @listings.any? %>
+  <ul class="mt-6 space-y-4">
+    <% @listings.each do |listing| %>
+      <li class="panel flex flex-col gap-4 sm:flex-row">
+        <% cover = listing.cover_photo %>
+        <div class="aspect-4/3 w-full shrink-0 overflow-hidden rounded-2xl bg-muted-100 sm:w-40">
+          <% if cover %>
+            <img src="<%= cover.url(400) %>" alt="" loading="lazy" class="size-full object-cover">
+          <% else %>
+            <div class="flex size-full items-center justify-center text-muted-400"><%= icon(:camera, css: "size-6") %></div>
+          <% end %>
+        </div>
+
+        <div class="flex-1">
+          <%= render "accounts/listings/status", listing: %>
+          <p class="mt-1 text-xl font-extrabold text-ink-900"><%= listing_price(listing) %></p>
+          <%= link_to listing.title, listing_path(listing), class: "font-semibold text-ink-950 hover:underline" %>
+          <p class="text-sm text-muted-600"><%= listing_summary(listing) %></p>
+          <% failed = listing.photos.count(&:failed?) %>
+          <% if failed.positive? %>
+            <p class="mt-1 text-sm font-semibold text-error-700"><%= t(".photos_failed", count: failed) %></p>
+          <% end %>
+
+          <div class="mt-3 flex flex-wrap gap-2">
+            <% unless listing.hidden? %>
+              <%= link_to edit_listing_path(listing), class: "btn btn-quiet min-h-11 px-4 text-sm" do %>
+                <%= icon(:pencil, css: "size-4") %>
+                <%= t(".edit") %>
+              <% end %>
+            <% end %>
+            <% if listing.active? %>
+              <%= button_to listing_closure_path(listing), class: "btn btn-quiet min-h-11 px-4 text-sm" do %>
+                <%= icon(:check, css: "size-4") %>
+                <%= t(".mark_taken") %>
+              <% end %>
+            <% end %>
+            <% unless listing.hidden? %>
+              <%= button_to listing_renewal_path(listing), class: "btn btn-quiet min-h-11 px-4 text-sm" do %>
+                <%= icon(:refresh, css: "size-4") %>
+                <%= listing.active? ? t(".renew") : t(".repost") %>
+              <% end %>
+            <% end %>
+            <%= button_to listing_path(listing), method: :delete, class: "btn min-h-11 px-4 text-sm text-error-700 hover:bg-error-50",
+                  form: { data: { turbo_confirm: t(".delete_confirm") } } do %>
+              <%= icon(:trash, css: "size-4") %>
+              <%= t(".delete") %>
+            <% end %>
+          </div>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <div class="mt-8 rounded-card bg-marigold-50 p-6 text-center">
+    <h2 class="text-xl font-extrabold text-ink-900"><%= t(".empty_heading") %></h2>
+    <p class="mt-1 text-muted-700"><%= t("home.owners_post_body") %></p>
+    <%= link_to t("home.post_cta"), new_listing_path, class: "btn btn-primary mt-4" %>
+  </div>
+<% end %>

@@ -61,6 +61,23 @@ class Listing < ApplicationRecord
     active? && expires_at.future?
   end
 
+  def expired_by_date?
+    expires_at.past?
+  end
+
+  # Another 30 days from today. Works on active and expired listings, and on
+  # taken ones being put back up; hidden listings stay with the moderators.
+  def renew
+    return false if hidden?
+
+    update(status: :active, expires_at: LIFETIME.from_now, expiry_reminded_at: nil)
+  end
+
+  # The owner found someone: off the search at once, but kept for their records.
+  def mark_taken
+    update(status: :taken)
+  end
+
   private
     def pin_in_valley
       return if location.nil? || Geo.in_valley?(lat:, lng:)
