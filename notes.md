@@ -141,3 +141,21 @@ _Added as I go; the newest are at the bottom._
   30 days and contact reveals after 90 days. I picked these as sensible defaults; change them in
   `DataCleanupJob` if you want.
 
+### Phase 7
+
+- **Found a production boot bug while load testing:** `aws-sdk-s3` was missing, and production failed
+  at boot with "Missing service adapter for S3". It's fixed and committed on its own.
+- **The load test runs production mode locally** against separate databases (`sarau_perf`,
+  `sarau_production_cache`, `sarau_production_queue`), so your development data wasn't touched.
+  You can drop them with `dropdb`.
+- **No load-testing tool** (ab, wrk, k6) is installed here, so `script/load_test.rb` is a small Ruby one.
+- **Search ordering for "nearest"** is now by distance only, so PostgreSQL can walk the index
+  nearest-first. Public points are randomly shifted, so two listings at exactly the same distance
+  don't happen in practice. The page cursor still carries the id.
+- **JIT is off** in `config/database.yml` for every app connection. This is the usual setting for
+  short web queries.
+- **The service worker caches only pages the server marked `public`**, and never Turbo Frame
+  responses, so one person's saved items or revealed numbers can never be shown from the cache.
+- **App icon:** a simple marigold house on the indigo brand colour, generated as PNG without image
+  tools. Swap in a designed logo when you have one.
+
