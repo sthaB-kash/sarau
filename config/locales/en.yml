@@ -15,6 +15,10 @@ en:
     switch_language: "Switch language"
     main: "Main"
   money:
+    short:
+      thousand: "%{number}k"
+      lakh: "%{number} L"
+      crore: "%{number} Cr"
     currency: "Rs"
     per_month: "/month"
   units:
@@ -28,6 +32,8 @@ en:
     sign_in_code: "Your Sarau code is %{code}. It expires in %{minutes} minutes. Never share it with anyone."
     expiry_reminder: "Sarau: your listing \"%{title}\" expires in 3 days. Renew it at %{url}"
   home:
+    purpose: "Rent or buy"
+    browse_all: "Browse all"
     title: "Find a place nearby"
     headline: "Find a room near you, without a broker."
     near_me: "Use my location"
@@ -72,6 +78,7 @@ en:
       body: "This page belongs to someone else, or needs a different account."
       home: "Go to the home page"
   footer:
+    legal: "Legal"
     terms: "Terms"
     privacy: "Privacy"
     safety: "Safety"
@@ -92,6 +99,69 @@ en:
         tooLarge: "This photo is over 12 MB."
         tooMany: "You can add up to 15 photos."
   listings:
+    kinds_plural:
+      room: "Rooms"
+      flat: "Flats"
+      apartment: "Apartments"
+      house: "Houses"
+      building: "Buildings"
+      shop: "Shops"
+      land: "Land"
+    statuses:
+      active: "Active"
+      taken: "Taken"
+      expired: "Expired"
+      hidden: "Hidden by a moderator"
+    facts:
+      bedrooms:
+        one: "%{number} bedroom"
+        other: "%{number} bedrooms"
+      size_aana: "%{number} aana"
+    show:
+      posted_by: "Posted by: %{who}"
+      amenities: "What it has"
+      description: "About this place"
+      show_map: "Show on map"
+      loading_map: "Loading map…"
+      map_approximate: "The pin is about 100 m from the real place. You get the exact location with the owner's number."
+      published: "Posted %{date}"
+      share: "Share"
+      link_copied: "Link copied"
+      safety: "Never pay before you have seen the place in person."
+      safety_more: "Safety tips"
+      photos: "Photos"
+      photo_alt: "Photo %{number} of %{title}"
+      photos_processing: "Photos are on their way"
+    actions:
+      sign_in_body: "Sign in to see the owner's number and the exact location."
+      sign_in_to_contact: "Sign in to contact"
+      show_contact: "Show phone number"
+      contact_note: "The owner sees nothing about you until you call."
+      save: "Save"
+      saved: "Saved"
+      report: "Report"
+      yours: "This is your listing."
+    contacts:
+      owner: "Contact %{name}"
+      call: "Call"
+      whatsapp_text: "Hello, I saw your listing on Sarau: %{title} %{url}"
+      exact_pin: "Open exact location"
+      limit_reached: "You have seen %{count} owners' numbers today, the daily limit. Try again tomorrow."
+    reports:
+      new:
+        title: "Report listing"
+        heading: "Report this listing"
+        body: "Moderators check every report. The owner is not told who reported."
+        reason: "What's wrong?"
+        details: "Anything else we should know? (optional)"
+        submit: "Send report"
+      create:
+        rate_limited: "You have sent many reports today. Try again tomorrow."
+      created:
+        title: "Report sent"
+        heading: "Thanks, we'll take a look"
+        body: "A moderator will check this listing soon."
+        back: "Back to the listing"
     kinds:
       room: "Room"
       flat: "Flat"
@@ -172,3 +242,71 @@ en:
               too_few: "need at least one photo"
               too_many: "can be at most %{count}"
           listing_limit: "You already have %{count} active listings, the most allowed. Mark one as taken first."
+  searches:
+    show:
+      title: "Search"
+      view: "View"
+      list: "List"
+      map: "Map"
+      sort: "Sort"
+      sorts:
+        nearest: "Nearest"
+        newest: "Newest"
+        cheapest: "Cheapest"
+      more: "Show more"
+      map_note: "Map pins are about 100 m from the real place, to protect owners."
+    heading:
+      format: "%{what} %{purpose} %{where}"
+      places: "Places"
+      rent: "for rent"
+      sale: "for sale"
+      near_you: "within %{distance} km of you"
+      in_area: "within %{distance} km of %{area}"
+      valley: "across the valley"
+    filters:
+      near_me: "Near me"
+      any_area: "Any area"
+      area: "Area"
+      more: "Filters"
+      "on": "On"
+      distance: "Distance"
+      kind: "Type"
+      price: "Price (Rs)"
+      min: "Min"
+      max: "Max"
+      amenities: "Must have"
+      owners_only: "Hide broker listings"
+      apply: "Show results"
+      location_failed: "We couldn't get your location. Allow location access, or pick an area."
+    empty:
+      heading: "Nothing here yet"
+      body: "Nobody has posted a place that matches. Try a wider distance or fewer filters."
+      wider: "Search within %{distance} km"
+      fewer_filters: "Clear filters"
+      try_sale: "See places for sale"
+    invalid:
+      heading: "That search didn't work"
+      body: "The location must be inside the Kathmandu Valley."
+      reset: "Start a new search"
+  favorites:
+    index:
+      title: "Saved"
+      heading: "Saved places"
+      empty: "Tap Save on a listing to keep it here."
+      browse: "Find places"
+  reports:
+    reasons:
+      scam: "Scam or asking for money first"
+      fake_photos: "Fake or stolen photos"
+      wrong_price: "Wrong price or details"
+      already_taken: "Already taken"
+      broker_as_owner: "A broker posting as an owner"
+      offensive: "Offensive content"
+      other: "Something else"
+  pages:
+    terms:
+      title: "Terms of use"
+    privacy:
+      title: "Privacy"
+    safety:
+      title: "Staying safe"

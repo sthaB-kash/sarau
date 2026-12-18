@@ -23,4 +23,9 @@ module ApplicationHelper
   def page_title(title = nil)
     [ title.presence, t("app.name") ].compact.join(" | ")
   end
+
+  # Where the account tab goes. Until the account page exists, sign-in.
+  def account_tab_path
+    new_verification_path
+  end
 end

@@ -1,24 +1,27 @@
-<%# Phone-sized screens get an app-style tab bar within thumb reach. %>
+<%# Phone-sized screens get an app-style tab bar within thumb reach. It is the
+    same for every visitor, so cached pages can include it. %>
+<% tabs = [ [ :search, search_path, :search ], [ :map, search_path(view: "map"), :map ], nil,
+            [ :saved, favorites_path, :heart ], [ :account, account_tab_path, :user ] ] %>
 <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-muted-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
      aria-label="<%= t("nav.main") %>">
-  <ul class="mx-auto grid max-w-md grid-cols-3">
-    <li>
-      <%= link_to home_path, class: "flex min-h-16 flex-col items-center justify-center gap-0.5 text-xs font-semibold text-ink-900" do %>
-        <%= icon(:search) %>
-        <%= t("nav.search") %>
+  <ul class="mx-auto grid max-w-md grid-cols-5">
+    <% tabs.each do |tab| %>
+      <% if tab.nil? %>
+        <li class="flex items-center justify-center">
+          <%= link_to new_listing_path, class: "flex size-14 -translate-y-3 items-center justify-center rounded-full bg-marigold-400 text-ink-950 shadow-lg shadow-marigold-500/30 ring-4 ring-white" do %>
+            <%= icon(:plus, css: "size-7") %>
+            <span class="sr-only"><%= t("nav.post") %></span>
+          <% end %>
+        </li>
+      <% else %>
+        <% name, path, icon_name = tab %>
+        <li>
+          <%= link_to path, class: "flex min-h-16 flex-col items-center justify-center gap-0.5 text-xs font-semibold #{current_page?(path) ? "text-ink-800" : "text-muted-500"}" do %>
+            <%= icon(icon_name) %>
+            <%= t("nav.#{name}") %>
+          <% end %>
+        </li>
       <% end %>
-    </li>
-    <li class="flex items-center justify-center">
-      <%= link_to new_verification_path, class: "flex size-14 -translate-y-3 items-center justify-center rounded-full bg-marigold-400 text-ink-950 shadow-lg shadow-marigold-500/30 ring-4 ring-white" do %>
-        <%= icon(:plus, css: "size-7") %>
-        <span class="sr-only"><%= t("nav.post") %></span>
-      <% end %>
-    </li>
-    <li>
-      <%= link_to new_verification_path, class: "flex min-h-16 flex-col items-center justify-center gap-0.5 text-xs font-semibold text-ink-900" do %>
-        <%= icon(:user) %>
-        <%= t("nav.account") %>
-      <% end %>
-    </li>
+    <% end %>
   </ul>
 </nav>

@@ -15,6 +15,10 @@ ne:
     switch_language: "भाषा बदल्नुहोस्"
     main: "मुख्य"
   money:
+    short:
+      thousand: "%{number} हजार"
+      lakh: "%{number} लाख"
+      crore: "%{number} करोड"
     currency: "रु"
     per_month: "/महिना"
   units:
@@ -28,6 +32,8 @@ ne:
     sign_in_code: "तपाईंको सरौं कोड %{code} हो। यो %{minutes} मिनेटमा सकिन्छ। यो कोड कसैलाई नदिनुहोस्।"
     expiry_reminder: "सरौं: तपाईंको पोस्ट \"%{title}\" ३ दिनमा सकिन्छ। यहाँ नवीकरण गर्नुहोस्: %{url}"
   home:
+    purpose: "भाडा वा किन्ने"
+    browse_all: "सबै हेर्नुहोस्"
     title: "नजिकै ठाउँ खोज्नुहोस्"
     headline: "दलाली बिना, नजिकै कोठा खोज्नुहोस्।"
     near_me: "मेरो लोकेसन प्रयोग गर्नुहोस्"
@@ -72,6 +78,7 @@ ne:
       body: "यो पेज अरू कसैको हो, वा यसका लागि अर्कै खाता चाहिन्छ।"
       home: "गृहपृष्ठमा जानुहोस्"
   footer:
+    legal: "कानुनी"
     terms: "नियम"
     privacy: "गोपनीयता"
     safety: "सुरक्षा"
@@ -92,6 +99,69 @@ ne:
         tooLarge: "यो फोटो १२ MB भन्दा ठूलो छ।"
         tooMany: "बढीमा १५ फोटो थप्न सकिन्छ।"
   listings:
+    kinds_plural:
+      room: "कोठाहरू"
+      flat: "फ्ल्याटहरू"
+      apartment: "अपार्टमेन्टहरू"
+      house: "घरहरू"
+      building: "भवनहरू"
+      shop: "सटर/पसलहरू"
+      land: "जग्गा"
+    statuses:
+      active: "सक्रिय"
+      taken: "लिइसकियो"
+      expired: "म्याद सकियो"
+      hidden: "मोडरेटरले लुकाएको"
+    facts:
+      bedrooms:
+        one: "%{number} सुत्ने कोठा"
+        other: "%{number} सुत्ने कोठा"
+      size_aana: "%{number} आना"
+    show:
+      posted_by: "पोस्ट गर्ने: %{who}"
+      amenities: "सुविधाहरू"
+      description: "यो ठाउँको बारेमा"
+      show_map: "नक्सामा हेर्नुहोस्"
+      loading_map: "नक्सा खुल्दै…"
+      map_approximate: "बिन्दु वास्तविक ठाउँभन्दा करिब १०० मिटर टाढा छ। घरधनीको नम्बरसँगै ठ्याक्कै स्थान पाउनुहुन्छ।"
+      published: "%{date} मा पोस्ट गरिएको"
+      share: "सेयर गर्नुहोस्"
+      link_copied: "लिङ्क कपी भयो"
+      safety: "ठाउँ आफैं नहेरी कहिल्यै पैसा नतिर्नुहोस्।"
+      safety_more: "सुरक्षा सुझाव"
+      photos: "फोटोहरू"
+      photo_alt: "%{title} को फोटो %{number}"
+      photos_processing: "फोटो आउँदै छन्"
+    actions:
+      sign_in_body: "घरधनीको नम्बर र ठ्याक्कै स्थान हेर्न साइन इन गर्नुहोस्।"
+      sign_in_to_contact: "सम्पर्क गर्न साइन इन गर्नुहोस्"
+      show_contact: "फोन नम्बर हेर्नुहोस्"
+      contact_note: "तपाईंले फोन नगरेसम्म घरधनीले तपाईंको बारेमा केही देख्दैनन्।"
+      save: "सेभ"
+      saved: "सेभ भयो"
+      report: "रिपोर्ट"
+      yours: "यो तपाईंको पोस्ट हो।"
+    contacts:
+      owner: "%{name} लाई सम्पर्क गर्नुहोस्"
+      call: "फोन"
+      whatsapp_text: "नमस्ते, मैले सरौंमा तपाईंको पोस्ट देखेँ: %{title} %{url}"
+      exact_pin: "ठ्याक्कै स्थान खोल्नुहोस्"
+      limit_reached: "आज तपाईंले %{count} जना घरधनीको नम्बर हेरिसक्नुभयो, यो दैनिक सीमा हो। भोलि फेरि प्रयास गर्नुहोस्।"
+    reports:
+      new:
+        title: "रिपोर्ट"
+        heading: "यो पोस्ट रिपोर्ट गर्नुहोस्"
+        body: "मोडरेटरले हरेक रिपोर्ट जाँच्छन्। कसले रिपोर्ट गर्‍यो, घरधनीलाई भनिँदैन।"
+        reason: "के गलत छ?"
+        details: "अरू केही भन्नु छ? (ऐच्छिक)"
+        submit: "रिपोर्ट पठाउनुहोस्"
+      create:
+        rate_limited: "आज तपाईंले धेरै रिपोर्ट पठाउनुभयो। भोलि फेरि प्रयास गर्नुहोस्।"
+      created:
+        title: "रिपोर्ट पठाइयो"
+        heading: "धन्यवाद, हामी हेर्छौं"
+        body: "मोडरेटरले यो पोस्ट छिट्टै जाँच्नेछन्।"
+        back: "पोस्टमा फर्कनुहोस्"
     kinds:
       room: "कोठा"
       flat: "फ्ल्याट"
@@ -172,3 +242,114 @@ ne:
               too_few: "कम्तीमा एउटा फोटो चाहिन्छ"
               too_many: "बढीमा %{count} वटा हुन सक्छ"
           listing_limit: "तपाईंका %{count} वटा सक्रिय पोस्ट छन्, यो नै अधिकतम हो। पहिले एउटालाई 'लिइसकियो' भनी चिन्ह लगाउनुहोस्।"
+  searches:
+    show:
+      title: "खोज"
+      view: "हेर्ने तरिका"
+      list: "सूची"
+      map: "नक्सा"
+      sort: "क्रम"
+      sorts:
+        nearest: "नजिकको"
+        newest: "नयाँ"
+        cheapest: "सस्तो"
+      more: "अझै हेर्नुहोस्"
+      map_note: "घरधनीको सुरक्षाका लागि नक्साका बिन्दु वास्तविक ठाउँभन्दा करिब १०० मिटर टाढा देखाइन्छन्।"
+    heading:
+      format: "%{where} %{purpose} %{what}"
+      places: "ठाउँहरू"
+      rent: "भाडामा"
+      sale: "बिक्रीमा"
+      near_you: "तपाईंबाट %{distance} कि.मि. भित्र"
+      in_area: "%{area} बाट %{distance} कि.मि. भित्र"
+      valley: "उपत्यकाभरि"
+    filters:
+      near_me: "मेरो नजिक"
+      any_area: "जुनसुकै ठाउँ"
+      area: "ठाउँ"
+      more: "फिल्टर"
+      "on": "लागू"
+      distance: "दूरी"
+      kind: "प्रकार"
+      price: "मूल्य (रु)"
+      min: "कम्तीमा"
+      max: "बढीमा"
+      amenities: "हुनैपर्ने"
+      owners_only: "दलालका पोस्ट नदेखाउनुहोस्"
+      apply: "नतिजा हेर्नुहोस्"
+      location_failed: "तपाईंको लोकेसन पाइएन। लोकेसन अनुमति दिनुहोस्, वा ठाउँ छान्नुहोस्।"
+    empty:
+      heading: "अहिलेसम्म केही छैन"
+      body: "मिल्ने ठाउँ कसैले पोस्ट गरेको छैन। दूरी बढाउनुहोस् वा फिल्टर घटाउनुहोस्।"
+      wider: "%{distance} कि.मि. भित्र खोज्नुहोस्"
+      fewer_filters: "फिल्टर हटाउनुहोस्"
+      try_sale: "बिक्रीका ठाउँ हेर्नुहोस्"
+    invalid:
+      heading: "यो खोज मिलेन"
+      body: "लोकेसन काठमाडौं उपत्यकाभित्र हुनुपर्छ।"
+      reset: "नयाँ खोज सुरु गर्नुहोस्"
+  favorites:
+    index:
+      title: "सेभ"
+      heading: "सेभ गरिएका ठाउँ"
+      empty: "पोस्टमा 'सेभ' थिच्नुहोस्, यहाँ देखिन्छ।"
+      browse: "ठाउँ खोज्नुहोस्"
+  reports:
+    reasons:
+      scam: "ठगी वा पहिले नै पैसा माग्ने"
+      fake_photos: "नक्कली वा चोरिएका फोटो"
+      wrong_price: "गलत मूल्य वा विवरण"
+      already_taken: "भाडामा गइसक्यो"
+      broker_as_owner: "दलालले घरधनी भनेर पोस्ट गरेको"
+      offensive: "आपत्तिजनक सामग्री"
+      other: "अरू केही"
+  pages:
+    terms:
+      title: "प्रयोगका नियम"
+    privacy:
+      title: "गोपनीयता"
+    safety:
+      title: "सुरक्षित रहनुहोस्"
+  date:
+    formats:
+      default: "%Y-%m-%d"
+      long: "%B %-d, %Y"
+      short: "%b %-d"
+    day_names: [आइतबार, सोमबार, मङ्गलबार, बुधबार, बिहीबार, शुक्रबार, शनिबार]
+    abbr_day_names: [आइत, सोम, मङ्गल, बुध, बिही, शुक्र, शनि]
+    month_names: [~, जनवरी, फेब्रुअरी, मार्च, अप्रिल, मे, जुन, जुलाई, अगस्ट, सेप्टेम्बर, अक्टोबर, नोभेम्बर, डिसेम्बर]
+    abbr_month_names: [~, जन, फेब, मार्च, अप्रि, मे, जुन, जुला, अग, सेप, अक्टो, नोभ, डिस]
+    order:
+      - :year
+      - :month
+      - :day
+  time:
+    formats:
+      default: "%Y-%m-%d %H:%M"
+      long: "%B %-d, %Y %H:%M"
+      short: "%b %-d %H:%M"
+    am: "बिहान"
+    pm: "बेलुका"
+  errors:
+    format: "%{attribute}: %{message}"
+    messages:
+      blank: "खाली छोड्न मिल्दैन"
+      present: "खाली हुनुपर्छ"
+      invalid: "मिलेन"
+      inclusion: "सूचीमा छैन"
+      exclusion: "प्रयोग गर्न मिल्दैन"
+      taken: "पहिले नै प्रयोग भइसकेको छ"
+      too_long: "धेरै लामो भयो (बढीमा %{count} अक्षर)"
+      too_short: "धेरै छोटो भयो (कम्तीमा %{count} अक्षर)"
+      not_a_number: "अंक हुनुपर्छ"
+      not_an_integer: "पूर्णाङ्क हुनुपर्छ"
+      greater_than: "%{count} भन्दा बढी हुनुपर्छ"
+      greater_than_or_equal_to: "%{count} वा बढी हुनुपर्छ"
+      less_than: "%{count} भन्दा कम हुनुपर्छ"
+      less_than_or_equal_to: "%{count} वा कम हुनुपर्छ"
+      in: "%{count} भित्र हुनुपर्छ"
+      required: "चाहिन्छ"
+      confirmation: "मिलेन"
+  helpers:
+    select:
+      prompt: "छान्नुहोस्"

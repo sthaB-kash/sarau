@@ -24,6 +24,9 @@ Rails.application.routes.draw do
   namespace :api, defaults: { format: :json } do
     namespace :v1 do
       resource :search, only: :show
+    get "terms", to: "pages#show", page: "terms", as: :terms_page
+    get "privacy", to: "pages#show", page: "privacy", as: :privacy_page
+    get "safety", to: "pages#show", page: "safety", as: :safety_page
     end
   end
 
@@ -37,6 +40,20 @@ Rails.application.routes.draw do
     resource :verification, only: %i[new create]
     resource :session, only: %i[new create destroy]
 
-    resources :listings, only: %i[show new create]
+    resource :search, only: :show
+    get "terms", to: "pages#show", page: "terms", as: :terms_page
+    get "privacy", to: "pages#show", page: "privacy", as: :privacy_page
+    get "safety", to: "pages#show", page: "safety", as: :safety_page
+    resources :favorites, only: :index
+
+    resources :listings, only: %i[show new create] do
+      scope module: :listings do
+        resource :map, only: :show
+        resource :actions, only: :show
+        resource :contact, only: :create
+        resource :favorite, only: %i[create destroy]
+        resources :reports, only: %i[new create]
+      end
+    end
   end
 end

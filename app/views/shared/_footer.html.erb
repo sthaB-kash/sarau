@@ -4,5 +4,10 @@
       <%= icon(:shield, css: "size-4 text-marigold-600") %>
       <%= t("footer.safety_tip") %>
     </p>
+    <nav class="ml-auto flex gap-5" aria-label="<%= t("footer.legal") %>">
+      <%= link_to t("footer.safety"), safety_page_path, class: "hover:text-ink-900" %>
+      <%= link_to t("footer.terms"), terms_page_path, class: "hover:text-ink-900" %>
+      <%= link_to t("footer.privacy"), privacy_page_path, class: "hover:text-ink-900" %>
+    </nav>
   </div>
 </footer>

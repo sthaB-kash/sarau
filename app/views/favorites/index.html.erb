@@ -1,0 +1,21 @@
+<% content_for :title, t(".title") %>
+
+<h1 class="text-3xl font-extrabold text-ink-900"><%= t(".heading") %></h1>
+
+<% if @listings.any? %>
+  <div class="mt-5 grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+    <% @listings.each do |listing| %>
+      <div class="<%= "opacity-60" unless listing.visible_to_public? %>">
+        <%= render "listings/card", listing: %>
+        <% unless listing.visible_to_public? %>
+          <p class="mt-1 px-1 text-sm font-semibold text-muted-600"><%= t("listings.statuses.#{listing.status}") %></p>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="mt-8 rounded-card bg-muted-50 p-6 text-center">
+    <p class="text-muted-600"><%= t(".empty") %></p>
+    <%= link_to t(".browse"), search_path, class: "btn btn-primary mt-4" %>
+  </div>
+<% end %>
