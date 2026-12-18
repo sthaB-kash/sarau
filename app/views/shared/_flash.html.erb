@@ -1,0 +1,9 @@
+<% { notice: "border-success-600 bg-success-50 text-success-700", alert: "border-error-600 bg-error-50 text-error-700" }.each do |type, css| %>
+  <% if flash[type].present? %>
+    <div class="mb-4 flex items-start gap-3 rounded-2xl border-l-4 px-4 py-3 font-semibold <%= css %>"
+         role="<%= type == :alert ? "alert" : "status" %>">
+      <%= icon(type == :alert ? :alert : :check, css: "mt-0.5 size-5 shrink-0") %>
+      <p><%= flash[type] %></p>
+    </div>
+  <% end %>
+<% end %>

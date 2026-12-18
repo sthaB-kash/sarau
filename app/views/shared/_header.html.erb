@@ -1,0 +1,21 @@
+<header class="bg-ink-900 text-white">
+  <div class="mx-auto flex h-16 max-w-5xl items-center gap-3 px-4 sm:px-6">
+    <%= link_to home_path, class: "flex items-baseline gap-2 rounded-lg focus-visible:ring-2 focus-visible:ring-marigold-300 focus-visible:outline-none" do %>
+      <span class="text-3xl leading-none font-extrabold text-marigold-300" lang="ne">सरौं</span>
+      <span class="hidden text-sm font-semibold text-ink-200 sm:inline">Sarau</span>
+    <% end %>
+
+    <nav class="ml-auto flex items-center gap-1" aria-label="<%= t("nav.main") %>">
+      <%= link_to other_locale_path,
+            class: "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-ink-100 hover:bg-ink-800 focus-visible:ring-2 focus-visible:ring-marigold-300 focus-visible:outline-none",
+            hreflang: (I18n.locale == :ne ? "en" : "ne"),
+            title: t("nav.switch_language"),
+            data: { controller: "locale-switch", action: "locale-switch#remember", locale_switch_locale_value: (I18n.locale == :ne ? "en" : "ne") } do %>
+        <%= icon(:globe, css: "size-4") %>
+        <%= other_locale_name %>
+      <% end %>
+
+      <%= render "shared/account_link" %>
+    </nav>
+  </div>
+</header>

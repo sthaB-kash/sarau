@@ -1,31 +1,78 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  app:
+    name: "Sarau"
+    tagline: "Rooms, flats and land across the Kathmandu Valley, straight from the owner."
+    description: "Find rooms, flats, houses, shops and land for rent or sale in the Kathmandu Valley. Owners post directly, so there is no broker fee."
+  nav:
+    search: "Search"
+    map: "Map"
+    post: "Post"
+    saved: "Saved"
+    account: "Account"
+    sign_in: "Sign in"
+    sign_out: "Sign out"
+    my_listings: "My listings"
+    switch_language: "Switch language"
+    main: "Main"
+  money:
+    currency: "Rs"
+    per_month: "/month"
+  units:
+    metres:
+      one: "%{count} m"
+      other: "%{count} m"
+    kilometres:
+      one: "%{count} km"
+      other: "%{count} km"
+  sms:
+    sign_in_code: "Your Sarau code is %{code}. It expires in %{minutes} minutes. Never share it with anyone."
+    expiry_reminder: "Sarau: your listing \"%{title}\" expires in 3 days. Renew it at %{url}"
+  home:
+    title: "Find a place nearby"
+    headline: "Find a room near you, without a broker."
+    near_me: "Use my location"
+    or_area: "Or pick an area"
+    rent: "Rent"
+    sale: "Buy"
+    owners_post: "Have a place to rent out?"
+    owners_post_body: "Post it free in two minutes. Renters call you directly."
+    post_cta: "Post a listing"
+  verifications:
+    new:
+      title: "Sign in"
+      heading: "Sign in with your mobile number"
+      body: "We'll text you a 6-digit code. No password needed."
+      phone_label: "Mobile number"
+      phone_hint: "Nepali mobile numbers only, for example 98XXXXXXXX"
+      submit: "Text me a code"
+    errors:
+      invalid_phone: "Enter a 10-digit Nepali mobile number starting with 96, 97 or 98."
+      banned: "This number cannot sign in. Contact us if you think this is a mistake."
+      too_soon: "We just sent you a code. Wait a minute before asking for another."
+      phone_limit: "Too many codes for this number today. Try again tomorrow."
+      ip_limit: "Too many sign-in attempts from your network. Wait a few minutes and try again."
+      global_limit: "Sign-in codes are paused for today. Please try again tomorrow."
+  sessions:
+    new:
+      title: "Enter your code"
+      heading: "Enter the code we texted you"
+      sent_to: "Sent to %{phone}"
+      code_label: "6-digit code"
+      submit: "Sign in"
+      change_number: "Use a different number"
+      resend: "Didn't get it? Send a new code"
+    wrong_code: "That code is wrong or has expired. Check the SMS and try again, or ask for a new code."
+    signed_in: "You're signed in."
+    signed_out: "You're signed out."
+    sign_in_required: "Sign in to continue."
+    banned: "This account has been blocked for breaking the rules."
+  errors:
+    forbidden:
+      title: "You can't do that"
+      body: "This page belongs to someone else, or needs a different account."
+      home: "Go to the home page"
+  footer:
+    terms: "Terms"
+    privacy: "Privacy"
+    safety: "Safety"
+    safety_tip: "Never pay anything before you have visited the place."
