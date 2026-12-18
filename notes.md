@@ -3,6 +3,15 @@
 These are notes for you to read later. You asked me not to stop and wait for answers, so I made each decision myself
 and wrote it down here, with the reason. Every one can be changed. `PROGRESS.md` shows the status of each phase.
 
+## Needs your decision
+
+1. **Ruby 3.3.6 has a critical CVE (CVE-2026-132825, remote code execution).** Brakeman fails `bin/ci` on it,
+   and that is the only failing step. The brief pins the Ruby version that is in the repo, so I did not upgrade.
+   Your rbenv's ruby-build (November 2024) does not know the fixed releases, so the upgrade needs:
+   `git -C ~/.rbenv/plugins/ruby-build pull && rbenv install 3.3.14`, then change `.ruby-version` and
+   `ARG RUBY_VERSION` in the `Dockerfile`, and run `bundle install`. I recommend doing it before you deploy.
+   I did not add an ignore entry for it, because that would hide a real problem.
+
 ## How I worked
 
 - I treated "start building my app… don't pause" as **"build all phases"**. The brief says to show the plan and wait
@@ -76,3 +85,19 @@ _Added as I go; the newest are at the bottom._
 - **libvips on your machine**: it is not installed, and I have no sudo. I tested with a local copy extracted from
   the Ubuntu `.deb` packages and pointed `LD_LIBRARY_PATH` at it. **Please run
   `sudo apt install libvips42t64`.** The Dockerfile and CI already install libvips.
+- **Solid Cable removed**: Sarau has no live updates, so the cable database and its connections are gone.
+  `config/cable.yml` explains how to bring it back.
+- **Listing and report states are string enums** (`status`), not separate state records as the rails-cto skill
+  prefers. It is simpler, and the `public_listings` view and the Go service can filter on one column. Who did what
+  and why is in `admin_actions`.
+- **Seeds and CI**: `admin_actions` blocks row-level UPDATE and DELETE but allows TRUNCATE, so
+  `db:seed:replant` in `bin/ci` still works. Normal app code cannot truncate.
+- **Counters and the query cache**: the atomic counter upsert runs `uncached`, because Rails' query cache
+  replayed the first result and limits never triggered. There is a test for it.
+- **Sign-in code for an existing user**: it uses `find_or_create_by!`. `create_or_find_by!` ran the uniqueness
+  validation first and raised for every returning user. Tests cover this.
+- **SMS text**: one language per message, chosen by the page the person signed in from.
+- **The phone number is kept between the two sign-in steps** in the encrypted Rails session cookie. That is fine,
+  because sign-in pages are never cached.
+- **A server was already running on port 3000** (pid 31112) when I started. I did not touch it and ran my own on
+  port 3055 for checks.
