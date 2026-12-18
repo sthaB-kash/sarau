@@ -1,0 +1,27 @@
+# Fake numbers in the valid Nepali mobile ranges. Never use real numbers here.
+owner:
+  phone: "+9779800000001"
+  name: Ram Owner
+
+renter:
+  phone: "+9779800000002"
+  name: Sita Renter
+
+broker:
+  phone: "+9779800000003"
+  name: Hari Broker
+
+moderator:
+  phone: "+9779800000004"
+  name: Gita Moderator
+  role: moderator
+
+admin:
+  phone: "+9779800000005"
+  name: Asha Admin
+  role: admin
+
+banned:
+  phone: "+9779800000006"
+  name: Banned User
+  banned_at: <%= 2.days.ago.to_fs(:db) %>

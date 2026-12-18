@@ -1,0 +1,20 @@
+baneshwor:
+  slug: baneshwor
+  name_en: Baneshwor
+  name_ne: बानेश्वर
+  center: "SRID=4326;POINT(85.3420 27.6915)"
+  position: 0
+
+thamel:
+  slug: thamel
+  name_en: Thamel
+  name_ne: ठमेल
+  center: "SRID=4326;POINT(85.3123 27.7154)"
+  position: 1
+
+bhaktapur:
+  slug: bhaktapur
+  name_en: Bhaktapur
+  name_ne: भक्तपुर
+  center: "SRID=4326;POINT(85.4298 27.6710)"
+  position: 2

@@ -1,0 +1,17 @@
+# Areas renters can search by name. The centre is used as the search origin when
+# a renter picks an area instead of sharing their location. Loaded by db/seeds.rb
+# (Area.load_defaults); safe to run again, existing areas are updated in place.
+- { slug: baneshwor,      name_en: Baneshwor,      name_ne: बानेश्वर,      lat: 27.6915, lng: 85.3420 }
+- { slug: koteshwor,      name_en: Koteshwor,      name_ne: कोटेश्वर,      lat: 27.6789, lng: 85.3494 }
+- { slug: kalanki,        name_en: Kalanki,        name_ne: कलंकी,        lat: 27.6933, lng: 85.2810 }
+- { slug: kirtipur,       name_en: Kirtipur,       name_ne: कीर्तिपुर,       lat: 27.6787, lng: 85.2775 }
+- { slug: chabahil,       name_en: Chabahil,       name_ne: चाबहिल,       lat: 27.7172, lng: 85.3466 }
+- { slug: boudha,         name_en: Boudha,         name_ne: बौद्ध,         lat: 27.7215, lng: 85.3620 }
+- { slug: balaju,         name_en: Balaju,         name_ne: बालाजु,        lat: 27.7343, lng: 85.3043 }
+- { slug: maharajgunj,    name_en: Maharajgunj,    name_ne: महाराजगञ्ज,    lat: 27.7369, lng: 85.3304 }
+- { slug: budhanilkantha, name_en: Budhanilkantha, name_ne: बूढानीलकण्ठ,  lat: 27.7654, lng: 85.3653 }
+- { slug: thamel,         name_en: Thamel,         name_ne: ठमेल,          lat: 27.7154, lng: 85.3123 }
+- { slug: patan,          name_en: Patan,          name_ne: पाटन,          lat: 27.6727, lng: 85.3253 }
+- { slug: jawalakhel,     name_en: Jawalakhel,     name_ne: जावलाखेल,      lat: 27.6727, lng: 85.3141 }
+- { slug: thimi,          name_en: Thimi,          name_ne: ठिमी,          lat: 27.6797, lng: 85.3870 }
+- { slug: bhaktapur,      name_en: Bhaktapur,      name_ne: भक्तपुर,       lat: 27.6710, lng: 85.4298 }
