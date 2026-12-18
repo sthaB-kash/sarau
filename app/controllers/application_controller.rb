@@ -27,6 +27,9 @@ class ApplicationController < ActionController::Base
 
     def render_forbidden
       response.headers["Cache-Control"] = "no-store"
-      render "errors/forbidden", status: :forbidden
+      respond_to do |format|
+        format.html { render "errors/forbidden", status: :forbidden }
+        format.any { head :forbidden }
+      end
     end
 end

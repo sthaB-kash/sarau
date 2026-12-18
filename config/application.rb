@@ -36,6 +36,10 @@ module Sarau
     config.active_storage.service_urls_expire_in = 10.minutes
     # Photos are resized by our own job, never on request.
     config.active_storage.variant_processor = :vips
+    # PhotoProcessingJob reads every file once; Active Storage's own analysis
+    # would download each original a second time.
+    config.active_storage.analyzers = []
+    config.active_storage.queues.purge = :default
 
     config.active_job.queue_adapter = :solid_queue
   end

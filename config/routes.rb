@@ -15,6 +15,12 @@ Rails.application.routes.draw do
     end
   end
 
+  # Signed-in upload endpoint (JSON). Photos are processed in the background and
+  # served from the CDN; see PhotosController.
+  resources :photos, only: %i[show create destroy] do
+    resource :processing, only: :create, module: :photos
+  end
+
   # "/" picks a language and redirects. Every public page lives under /ne or /en,
   # so a CDN never serves one language to someone who asked for the other.
   root "locale_redirects#show"
