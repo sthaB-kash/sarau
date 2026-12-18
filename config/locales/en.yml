@@ -99,6 +99,20 @@ en:
         tooLarge: "This photo is over 12 MB."
         tooMany: "You can add up to 15 photos."
   listings:
+    edit:
+      title: "Edit listing"
+      heading: "Edit listing"
+    update:
+      updated: "Changes saved."
+    destroy:
+      deleted: "Listing deleted, with its photos."
+    renewals:
+      create:
+        renewed: "Renewed. It stays up for another 30 days."
+        failed: "This listing can't be renewed."
+    closures:
+      create:
+        closed: "Marked as taken. It no longer shows in search."
     kinds_plural:
       room: "Rooms"
       flat: "Flats"
@@ -133,6 +147,7 @@ en:
       photo_alt: "Photo %{number} of %{title}"
       photos_processing: "Photos are on their way"
     actions:
+      manage: "Manage my listings"
       sign_in_body: "Sign in to see the owner's number and the exact location."
       sign_in_to_contact: "Sign in to contact"
       show_contact: "Show phone number"
@@ -304,9 +319,44 @@ en:
       offensive: "Offensive content"
       other: "Something else"
   pages:
+    draft_notice: "Draft: this page has not yet been reviewed by a lawyer and may change."
     terms:
       title: "Terms of use"
     privacy:
       title: "Privacy"
     safety:
       title: "Staying safe"
+  accounts:
+    show:
+      title: "Account"
+      heading: "Your account"
+      signed_in_as: "Signed in as %{phone}"
+      name: "Your name"
+      name_hint: "Shown to renters who ask for your number."
+      save: "Save name"
+      delete_heading: "Delete your account"
+      delete_body: "This deletes your listings, their photos, your saved places and your phone number. It cannot be undone."
+      delete: "Delete my account"
+      delete_confirm: "Delete your account and all your listings? This cannot be undone."
+    update:
+      updated: "Name saved."
+    destroy:
+      deleted: "Your account and listings have been deleted."
+    listings:
+      index:
+        title: "My listings"
+        heading: "My listings"
+        limit: "%{used} of %{limit} active listings"
+        edit: "Edit"
+        mark_taken: "Mark as taken"
+        renew: "Renew"
+        repost: "Put back up"
+        delete: "Delete"
+        delete_confirm: "Delete this listing and its photos?"
+        empty_heading: "You haven't posted anything yet"
+        days_left:
+          one: "%{number} day left"
+          other: "%{number} days left"
+        photos_failed:
+          one: "1 photo could not be used. Edit the listing to replace it."
+          other: "%{count} photos could not be used. Edit the listing to replace them."

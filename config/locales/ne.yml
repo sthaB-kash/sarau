@@ -99,6 +99,20 @@ ne:
         tooLarge: "यो फोटो १२ MB भन्दा ठूलो छ।"
         tooMany: "बढीमा १५ फोटो थप्न सकिन्छ।"
   listings:
+    edit:
+      title: "पोस्ट सम्पादन"
+      heading: "पोस्ट सम्पादन गर्नुहोस्"
+    update:
+      updated: "परिवर्तन सेभ भयो।"
+    destroy:
+      deleted: "पोस्ट र यसका फोटो मेटाइयो।"
+    renewals:
+      create:
+        renewed: "नवीकरण भयो। अर्को ३० दिन देखिन्छ।"
+        failed: "यो पोस्ट नवीकरण गर्न मिल्दैन।"
+    closures:
+      create:
+        closed: "'लिइसकियो' भनी चिन्ह लगाइयो। अब खोजमा देखिँदैन।"
     kinds_plural:
       room: "कोठाहरू"
       flat: "फ्ल्याटहरू"
@@ -133,6 +147,7 @@ ne:
       photo_alt: "%{title} को फोटो %{number}"
       photos_processing: "फोटो आउँदै छन्"
     actions:
+      manage: "मेरा पोस्ट व्यवस्थापन"
       sign_in_body: "घरधनीको नम्बर र ठ्याक्कै स्थान हेर्न साइन इन गर्नुहोस्।"
       sign_in_to_contact: "सम्पर्क गर्न साइन इन गर्नुहोस्"
       show_contact: "फोन नम्बर हेर्नुहोस्"
@@ -304,6 +319,7 @@ ne:
       offensive: "आपत्तिजनक सामग्री"
       other: "अरू केही"
   pages:
+    draft_notice: "मस्यौदा: यो पेज अहिलेसम्म वकिलले जाँचेका छैनन्, र परिवर्तन हुन सक्छ।"
     terms:
       title: "प्रयोगका नियम"
     privacy:
@@ -353,3 +369,37 @@ ne:
   helpers:
     select:
       prompt: "छान्नुहोस्"
+  accounts:
+    show:
+      title: "खाता"
+      heading: "तपाईंको खाता"
+      signed_in_as: "%{phone} बाट साइन इन"
+      name: "तपाईंको नाम"
+      name_hint: "तपाईंको नम्बर माग्ने भाडावालले देख्छन्।"
+      save: "नाम सेभ गर्नुहोस्"
+      delete_heading: "खाता मेटाउनुहोस्"
+      delete_body: "यसले तपाईंका पोस्ट, फोटो, सेभ गरिएका ठाउँ र फोन नम्बर मेटाउँछ। फिर्ता ल्याउन मिल्दैन।"
+      delete: "मेरो खाता मेटाउनुहोस्"
+      delete_confirm: "खाता र सबै पोस्ट मेटाउने? यो फिर्ता ल्याउन मिल्दैन।"
+    update:
+      updated: "नाम सेभ भयो।"
+    destroy:
+      deleted: "तपाईंको खाता र पोस्टहरू मेटाइयो।"
+    listings:
+      index:
+        title: "मेरा पोस्टहरू"
+        heading: "मेरा पोस्टहरू"
+        limit: "%{limit} मध्ये %{used} सक्रिय पोस्ट"
+        edit: "सम्पादन"
+        mark_taken: "लिइसकियो"
+        renew: "नवीकरण"
+        repost: "फेरि राख्नुहोस्"
+        delete: "मेटाउनुहोस्"
+        delete_confirm: "यो पोस्ट र यसका फोटो मेटाउने?"
+        empty_heading: "तपाईंले अहिलेसम्म केही पोस्ट गर्नुभएको छैन"
+        days_left:
+          one: "%{number} दिन बाँकी"
+          other: "%{number} दिन बाँकी"
+        photos_failed:
+          one: "१ फोटो प्रयोग गर्न मिलेन। पोस्ट सम्पादन गरेर बदल्नुहोस्।"
+          other: "%{count} फोटो प्रयोग गर्न मिलेन। पोस्ट सम्पादन गरेर बदल्नुहोस्।"

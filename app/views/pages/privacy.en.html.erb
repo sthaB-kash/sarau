@@ -1,0 +1,33 @@
+<% content_for :title, t("pages.privacy.title") %>
+<article class="prose-legal mx-auto">
+  <h1 class="text-3xl font-extrabold text-ink-900"><%= t("pages.privacy.title") %></h1>
+  <%= render "pages/draft_notice" %>
+
+  <h2>What we keep</h2>
+  <ul>
+    <li><strong>Your mobile number</strong>, to sign you in. Owners' numbers are shown only to signed-in people who ask for them, and each person can see at most 30 a day.</li>
+    <li><strong>Your name</strong>, if you add one.</li>
+    <li><strong>Your listings and photos.</strong> We remove location data (EXIF and GPS) from every photo before anyone can see it.</li>
+    <li><strong>The exact location of a listing.</strong> Search and maps show a point about 100 to 150 m away. The exact pin is shown only together with the owner's number.</li>
+    <li><strong>Sign-in records</strong>: when you signed in, your IP address and your browser, to keep your account safe.</li>
+  </ul>
+
+  <h2>What we don't keep</h2>
+  <ul>
+    <li>Your position when you search "near me". Your phone rounds it to about 100 m before sending it, and we do not store it.</li>
+    <li>Sign-in codes. We keep only a scrambled version, for 5 minutes.</li>
+    <li>Passwords. There are none.</li>
+  </ul>
+
+  <h2>Who we share it with</h2>
+  <ul>
+    <li>Our SMS provider receives your number to send the sign-in code.</li>
+    <li>Photos are stored with our storage and delivery provider.</li>
+    <li>We do not sell your data or show advertising based on it.</li>
+  </ul>
+
+  <h2>Deleting your account</h2>
+  <p>You can delete your account at any time on the Account page. That deletes your listings, photos, saved places and phone number. We keep reports you filed (without your name or number) and records of moderator actions, because they are needed to deal with abuse. If an account was blocked, we keep a scrambled copy of its number so the block still applies.</p>
+
+  <p class="text-sm text-muted-600">Last updated: <%= l(Date.new(2026, 12, 18), format: :long) %></p>
+</article>

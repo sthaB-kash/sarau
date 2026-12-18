@@ -1,0 +1,40 @@
+<% content_for :title, t("pages.terms.title") %>
+<article class="prose-legal mx-auto">
+  <h1 class="text-3xl font-extrabold text-ink-900"><%= t("pages.terms.title") %></h1>
+  <%= render "pages/draft_notice" %>
+
+  <p>Sarau lets people in the Kathmandu Valley list rooms, flats, houses, shops and land for rent or sale, and lets others find them. By using Sarau you agree to these terms.</p>
+
+  <h2>Who can use Sarau</h2>
+  <ul>
+    <li>You need a Nepali mobile number to sign in. One person, one account.</li>
+    <li>You must be old enough to enter a rental or sale agreement under Nepali law.</li>
+  </ul>
+
+  <h2>Posting a listing</h2>
+  <ul>
+    <li>Only post places you own, manage, or are allowed to rent out or sell. If you are a broker, say so when you post.</li>
+    <li>Photos must be of the real place and taken by you or with permission. The price and details must be true.</li>
+    <li>Listings stay up for 30 days unless you renew them. Mark a place as taken as soon as it is.</li>
+    <li>You may have up to 10 active listings at a time.</li>
+  </ul>
+
+  <h2>What is not allowed</h2>
+  <ul>
+    <li>Asking anyone to pay a deposit, booking fee or advance before they have seen the place.</li>
+    <li>Fake, copied or misleading listings, and listings for places that do not exist.</li>
+    <li>Discriminating against renters because of caste, ethnicity, religion, gender or disability.</li>
+    <li>Harassing people, or using phone numbers from Sarau for anything other than the listing.</li>
+    <li>Collecting data from Sarau automatically, or trying to get around its limits.</li>
+  </ul>
+
+  <h2>Moderation</h2>
+  <p>Moderators may hide listings and block accounts that break these terms, with or without warning. Every moderator action is recorded.</p>
+
+  <h2>Sarau's role</h2>
+  <p>Sarau is not a party to any agreement between owners and renters. We do not check every listing, and we do not take payments. Visit the place and check documents before you pay or sign anything.</p>
+
+  <h2>Changes</h2>
+  <p>We may update these terms. The date below shows the latest version.</p>
+  <p class="text-sm text-muted-600">Last updated: <%= l(Date.new(2026, 12, 18), format: :long) %></p>
+</article>
