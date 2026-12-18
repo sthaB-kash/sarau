@@ -1,0 +1,9 @@
+<%# Also the placeholder shown while the personal frame loads, so it must not
+    depend on who is looking. %>
+<div class="panel space-y-3">
+  <p class="text-sm text-muted-600"><%= t("listings.actions.sign_in_body") %></p>
+  <%= link_to new_verification_path, class: "btn btn-accent w-full", data: { turbo_frame: "_top" } do %>
+    <%= icon(:phone) %>
+    <%= t("listings.actions.sign_in_to_contact") %>
+  <% end %>
+</div>

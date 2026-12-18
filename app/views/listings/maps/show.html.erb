@@ -1,0 +1,6 @@
+<%= turbo_frame_tag "listing_map" do %>
+  <div class="px-4 pb-4" <%= tag.attributes(data: map_data(markers: [ { lat: @listing.public_location.y, lng: @listing.public_location.x } ], zoom: 15)) %>>
+    <div class="h-64 overflow-hidden rounded-2xl bg-muted-100" data-map-target="canvas"></div>
+    <p class="mt-2 text-sm text-muted-600"><%= t("listings.show.map_approximate") %></p>
+  </div>
+<% end %>

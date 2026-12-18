@@ -5,7 +5,13 @@ class ListingsController < ApplicationController
   require_sign_in only: %i[new create]
 
   def show
-    @listing = authorize Listing.includes(:area, :photos).find(params[:id])
+    @listing = Listing.includes(:area, :photos).find(params[:id])
+    if @listing.visible_to_public?
+      public_page
+    else
+      authorize @listing
+      private_page
+    end
   end
 
   def new
@@ -17,7 +23,7 @@ class ListingsController < ApplicationController
     @listing.assign_attributes(listing_params)
 
     if @listing.save
-      redirect_to @listing, notice: t(".created")
+      redirect_to listing_path(@listing), notice: t(".created")
     else
       render :new, status: :unprocessable_entity
     end

@@ -1,0 +1,8 @@
+<% content_for :title, t(".title") %>
+
+<div class="mx-auto max-w-md py-10 text-center">
+  <div class="mx-auto flex size-14 items-center justify-center rounded-full bg-success-50 text-success-700"><%= icon(:check, css: "size-7") %></div>
+  <h1 class="mt-4 text-2xl font-extrabold text-ink-900"><%= t(".heading") %></h1>
+  <p class="mt-2 text-muted-600"><%= t(".body") %></p>
+  <%= link_to t(".back"), listing_path(@listing), class: "btn btn-primary mt-6" %>
+</div>

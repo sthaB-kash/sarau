@@ -1,0 +1,5 @@
+<%= turbo_frame_tag "listing_actions" do %>
+  <div class="panel" role="alert">
+    <p class="font-semibold text-error-700"><%= t("listings.contacts.limit_reached", count: local_number(ContactReveal::DAILY_LIMIT)) %></p>
+  </div>
+<% end %>

@@ -1,0 +1,26 @@
+<%= turbo_frame_tag "listing_actions" do %>
+  <% owner = @listing.user %>
+  <div class="panel space-y-3">
+    <p class="text-sm text-muted-600"><%= t("listings.contacts.owner", name: owner.name.presence || t("listings.poster_types.#{@listing.poster_type}")) %></p>
+    <p class="text-2xl font-extrabold tracking-wide text-ink-900"><%= PhoneNumber.local(owner.phone) %></p>
+    <div class="grid grid-cols-2 gap-2">
+      <%= link_to tel_url(owner.phone), class: "btn btn-primary" do %>
+        <%= icon(:phone) %>
+        <%= t("listings.contacts.call") %>
+      <% end %>
+      <%= link_to whatsapp_url(owner.phone, t("listings.contacts.whatsapp_text", title: @listing.title, url: listing_url(@listing))),
+            class: "btn btn-quiet", target: "_blank", rel: "noopener" do %>
+        <%= icon(:message) %>
+        WhatsApp
+      <% end %>
+    </div>
+    <%= link_to exact_pin_url(@listing), class: "btn btn-quiet w-full", target: "_blank", rel: "noopener" do %>
+      <%= icon(:pin) %>
+      <%= t("listings.contacts.exact_pin") %>
+    <% end %>
+    <p class="flex items-start gap-2 text-sm font-semibold text-ink-900">
+      <%= icon(:shield, css: "mt-0.5 size-4 shrink-0 text-marigold-700") %>
+      <%= t("footer.safety_tip") %>
+    </p>
+  </div>
+<% end %>

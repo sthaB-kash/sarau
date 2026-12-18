@@ -1,0 +1,16 @@
+<%# Link previews on Facebook, Viber and WhatsApp. og.jpg is a 1200x630 JPEG,
+    which every one of them accepts. %>
+<% cover = listing.cover_photo %>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<%= t("app.name") %>">
+<meta property="og:title" content="<%= "#{listing_price(listing)}: #{listing.title}" %>">
+<meta property="og:description" content="<%= listing_summary(listing) %>">
+<meta property="og:url" content="<%= listing_url(listing) %>">
+<meta property="og:locale" content="<%= I18n.locale == :ne ? "ne_NP" : "en_US" %>">
+<% if cover %>
+  <meta property="og:image" content="<%= cover.og_image_url.start_with?("http") ? cover.og_image_url : "#{request.base_url}#{cover.og_image_url}" %>">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+<% end %>
+<link rel="canonical" href="<%= listing_url(listing) %>">

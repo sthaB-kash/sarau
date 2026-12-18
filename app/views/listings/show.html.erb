@@ -1,6 +1,84 @@
 <% content_for :title, @listing.title %>
+<% content_for :description, truncate(@listing.description.to_s.squish.presence || listing_summary(@listing), length: 160) %>
+<% content_for :head do %>
+  <%= render "listings/meta", listing: @listing %>
+<% end %>
 
-<article class="mx-auto max-w-2xl">
-  <h1 class="text-3xl font-extrabold text-ink-900"><%= @listing.title %></h1>
-  <p class="mt-2 text-2xl font-extrabold text-ink-800"><%= listing_price(@listing) %></p>
+<article class="mx-auto max-w-3xl">
+  <%= render "listings/gallery", listing: @listing %>
+
+  <div class="mt-5 grid gap-6 md:grid-cols-5">
+    <div class="md:col-span-3">
+      <% unless @listing.visible_to_public? %>
+        <p class="mb-3 inline-flex rounded-full bg-marigold-100 px-3 py-1 text-sm font-extrabold text-marigold-900"><%= t("listings.statuses.#{@listing.status}") %></p>
+      <% end %>
+      <p class="text-3xl leading-none font-extrabold text-ink-900 sm:text-4xl"><%= listing_price(@listing) %></p>
+      <h1 class="mt-2 text-xl leading-snug font-semibold text-ink-950"><%= @listing.title %></h1>
+      <p class="mt-1 flex items-center gap-1.5 text-muted-600">
+        <%= icon(:pin, css: "size-4") %>
+        <%= listing_summary(@listing) %>
+      </p>
+
+      <ul class="mt-4 flex flex-wrap gap-2">
+        <li class="rounded-full px-3 py-1 text-sm font-semibold <%= @listing.posted_by_broker? ? "bg-marigold-100 text-marigold-900" : "bg-ink-50 text-ink-800" %>">
+          <%= t("listings.show.posted_by", who: t("listings.poster_types.#{@listing.poster_type}")) %>
+        </li>
+        <% listing_facts(@listing).each do |fact| %>
+          <li class="rounded-full bg-muted-100 px-3 py-1 text-sm font-semibold text-ink-900"><%= fact %></li>
+        <% end %>
+      </ul>
+
+      <% if @listing.amenities.any? %>
+        <h2 class="mt-6 text-lg font-extrabold text-ink-900"><%= t("listings.show.amenities") %></h2>
+        <ul class="mt-2 grid grid-cols-2 gap-2">
+          <% @listing.amenities.each do |amenity| %>
+            <li class="flex items-center gap-2 text-ink-950"><%= icon(:check, css: "size-4 text-success-600") %><%= t("listings.amenities.#{amenity}") %></li>
+          <% end %>
+        </ul>
+      <% end %>
+
+      <% if @listing.description.present? %>
+        <h2 class="mt-6 text-lg font-extrabold text-ink-900"><%= t("listings.show.description") %></h2>
+        <div class="mt-2 max-w-prose whitespace-pre-line text-ink-950"><%= @listing.description %></div>
+      <% end %>
+
+      <details class="mt-6 rounded-card border border-muted-200">
+        <summary class="flex min-h-12 cursor-pointer list-none items-center gap-2 px-4 font-semibold text-ink-900">
+          <%= icon(:map, css: "size-5") %>
+          <%= t("listings.show.show_map") %>
+        </summary>
+        <%= turbo_frame_tag "listing_map", src: listing_map_path(@listing), loading: :lazy do %>
+          <p class="px-4 pb-4 text-sm text-muted-600"><%= t("listings.show.loading_map") %></p>
+        <% end %>
+      </details>
+
+      <p class="mt-6 text-sm text-muted-500">
+        <%= t("listings.show.published", date: l(@listing.published_at.to_date, format: :long)) %>
+      </p>
+    </div>
+
+    <aside class="md:col-span-2">
+      <div class="space-y-3 md:sticky md:top-4">
+        <%= turbo_frame_tag "listing_actions", src: listing_actions_path(@listing) do %>
+          <%= render "listings/actions/signed_out", listing: @listing %>
+        <% end %>
+
+        <button type="button"
+                class="btn btn-quiet w-full"
+                data-controller="share"
+                data-action="share#share"
+                data-share-title-value="<%= @listing.title %>"
+                data-share-url-value="<%= listing_url(@listing) %>"
+                data-share-copied-value="<%= t("listings.show.link_copied") %>">
+          <%= icon(:share) %>
+          <%= t("listings.show.share") %>
+        </button>
+
+        <p class="flex items-start gap-2 rounded-2xl bg-marigold-50 p-4 text-sm text-ink-950">
+          <%= icon(:shield, css: "mt-0.5 size-4 shrink-0 text-marigold-700") %>
+          <span><%= t("listings.show.safety") %> <%= link_to t("listings.show.safety_more"), safety_page_path, class: "link" %></span>
+        </p>
+      </div>
+    </aside>
+  </div>
 </article>

@@ -1,0 +1,30 @@
+<%# Swipeable gallery. The first photo loads at once; the rest lazily. %>
+<% photos = listing.photos.select(&:ready?) %>
+<div class="-mx-4 sm:mx-0">
+  <% if photos.any? %>
+    <ul class="flex snap-x snap-mandatory gap-2 overflow-x-auto sm:rounded-card" aria-label="<%= t("listings.show.photos") %>">
+      <% photos.each_with_index do |photo, index| %>
+        <li class="relative aspect-4/3 w-full shrink-0 snap-center overflow-hidden bg-muted-100 sm:rounded-card">
+          <% if photo.placeholder %>
+            <img src="<%= photo.placeholder %>" alt="" class="absolute inset-0 size-full scale-110 object-cover blur-lg" aria-hidden="true">
+          <% end %>
+          <img src="<%= photo.url(900) %>"
+               srcset="<%= photo.srcset %>"
+               sizes="(min-width: 768px) 768px, 100vw"
+               alt="<%= t("listings.show.photo_alt", number: local_number(index + 1), title: listing.title) %>"
+               loading="<%= index.zero? ? "eager" : "lazy" %>"
+               fetchpriority="<%= index.zero? ? "high" : "auto" %>"
+               decoding="async"
+               class="relative size-full object-cover">
+          <span class="absolute right-3 bottom-3 rounded-full bg-ink-950/75 px-2.5 py-0.5 text-xs font-semibold text-white">
+            <%= local_number(index + 1) %>/<%= local_number(photos.size) %>
+          </span>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="flex aspect-4/3 items-center justify-center bg-muted-100 text-muted-500 sm:rounded-card">
+      <p class="flex items-center gap-2"><%= icon(:camera) %><%= t("listings.show.photos_processing") %></p>
+    </div>
+  <% end %>
+</div>

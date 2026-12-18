@@ -1,0 +1,27 @@
+<% content_for :title, t(".title") %>
+
+<div class="mx-auto max-w-lg">
+  <%= link_to listing_path(@listing), class: "inline-flex min-h-11 items-center gap-1 font-semibold text-ink-700" do %>
+    <%= icon(:chevron_left, css: "size-4") %>
+    <%= @listing.title %>
+  <% end %>
+  <h1 class="mt-2 text-3xl font-extrabold text-ink-900"><%= t(".heading") %></h1>
+  <p class="mt-1 text-muted-600"><%= t(".body") %></p>
+
+  <%= form_with model: @report, url: listing_reports_path(@listing), class: "mt-6 space-y-5" do |form| %>
+    <fieldset class="space-y-2">
+      <legend class="field-label"><%= t(".reason") %></legend>
+      <% Report::REASONS.each do |reason| %>
+        <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border border-muted-200 px-4 has-checked:border-ink-800 has-checked:bg-ink-50">
+          <%= form.radio_button :reason, reason, class: "accent-ink-800", required: true %>
+          <span class="font-semibold text-ink-900"><%= t("reports.reasons.#{reason}") %></span>
+        </label>
+      <% end %>
+    </fieldset>
+    <div>
+      <%= form.label :details, t(".details"), class: "field-label" %>
+      <%= form.text_area :details, rows: 4, maxlength: 1000, class: "field-input py-3" %>
+    </div>
+    <%= form.button t(".submit"), class: "btn btn-primary w-full" %>
+  <% end %>
+</div>

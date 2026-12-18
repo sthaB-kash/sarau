@@ -1,0 +1,32 @@
+<%= turbo_frame_tag "listing_actions" do %>
+  <% if !signed_in? %>
+    <%= render "listings/actions/signed_out", listing: @listing %>
+  <% elsif @listing.user_id == current_user.id %>
+    <div class="panel space-y-3">
+      <p class="font-semibold text-ink-900"><%= t("listings.actions.yours") %></p>
+    </div>
+  <% else %>
+    <div class="panel space-y-3">
+      <%= button_to listing_contact_path(@listing), class: "btn btn-accent w-full", form: { data: { turbo_frame: "listing_actions" } } do %>
+        <%= icon(:phone) %>
+        <%= t("listings.actions.show_contact") %>
+      <% end %>
+      <p class="text-xs text-muted-500"><%= t("listings.actions.contact_note") %></p>
+
+      <div class="flex gap-2">
+        <%= button_to (@favorite ? listing_favorite_path(@listing) : listing_favorite_path(@listing)),
+              method: (@favorite ? :delete : :post),
+              class: "btn btn-quiet w-full",
+              form_class: "flex-1",
+              aria: { pressed: @favorite.present? } do %>
+          <%= icon(:heart, css: "size-5 #{"fill-marigold-400 text-marigold-600" if @favorite}") %>
+          <%= @favorite ? t("listings.actions.saved") : t("listings.actions.save") %>
+        <% end %>
+        <%= link_to new_listing_report_path(@listing), class: "btn btn-quiet", data: { turbo_frame: "_top" } do %>
+          <%= icon(:flag, css: "size-5") %>
+          <span class="sr-only sm:not-sr-only"><%= t("listings.actions.report") %></span>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+<% end %>
