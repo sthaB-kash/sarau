@@ -31,7 +31,10 @@ Rails.application.configure do
   config.solid_queue.connects_to = { database: { writing: :queue } }
 
   # Store uploaded files on the local file system (see config/storage.yml for options).
-  config.active_storage.service = :local
+  config.active_storage.service = :originals
+
+  # How SMS codes are sent: see app/models/sms.rb.
+  config.x.sms_delivery = :console
 
   # Don't care if the mailer can't send.
   config.action_mailer.raise_delivery_errors = false

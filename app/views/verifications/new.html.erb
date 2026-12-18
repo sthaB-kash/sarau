@@ -1,0 +1,33 @@
+<% content_for :title, t(".title") %>
+
+<div class="mx-auto max-w-sm pt-4">
+  <h1 class="text-3xl leading-tight font-extrabold text-ink-900"><%= t(".heading") %></h1>
+  <p class="mt-2 text-muted-600"><%= t(".body") %></p>
+
+  <%= form_with url: verification_path, class: "mt-6 space-y-5" do |form| %>
+    <div>
+      <%= form.label :phone, t(".phone_label"), class: "field-label" %>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex min-h-12 items-center rounded-2xl bg-muted-100 px-4 font-semibold text-muted-700">+977</span>
+        <%= form.telephone_field :phone,
+              value: params[:phone],
+              class: "field-input text-lg tracking-wide",
+              inputmode: "numeric",
+              autocomplete: "tel-national",
+              maxlength: 15,
+              required: true,
+              autofocus: true,
+              placeholder: "98XXXXXXXX",
+              aria: { describedby: "phone-hint" } %>
+      </div>
+      <p id="phone-hint" class="field-hint"><%= t(".phone_hint") %></p>
+    </div>
+
+    <%= form.button t(".submit"), class: "btn btn-primary w-full", data: { turbo_submits_with: t(".submit") } %>
+  <% end %>
+
+  <p class="mt-8 flex items-start gap-2 text-sm text-muted-600">
+    <%= icon(:shield, css: "mt-0.5 size-4 shrink-0 text-marigold-600") %>
+    <%= t("footer.safety_tip") %>
+  </p>
+</div>
