@@ -1,0 +1,96 @@
+<%# The search form. GET only, so it works on cached pages without a CSRF token. %>
+<%= form_with url: search_path, method: :get, class: "space-y-3", data: { controller: "geolocate", turbo_action: "advance" } do |form| %>
+  <%= hidden_field_tag :view, view if view == "map" %>
+  <%= hidden_field_tag :sort, search.sort if search.sort %>
+  <%= hidden_field_tag :lat, (search.lat unless search.area_record), data: { geolocate_target: "lat" } %>
+  <%= hidden_field_tag :lng, (search.lng unless search.area_record), data: { geolocate_target: "lng" } %>
+
+  <div class="flex flex-wrap items-center gap-2">
+    <div class="inline-flex rounded-full bg-muted-100 p-1">
+      <% ListingSearch::PURPOSES.each do |purpose| %>
+        <label class="inline-flex min-h-10 cursor-pointer items-center rounded-full px-4 text-sm font-semibold text-muted-600 has-checked:bg-ink-800 has-checked:text-white">
+          <%= radio_button_tag :purpose, purpose, search.purpose == purpose, class: "sr-only", data: { action: "geolocate#submit" } %>
+          <%= t("listings.purposes.#{purpose}") %>
+        </label>
+      <% end %>
+    </div>
+
+    <button type="button" class="btn btn-accent min-h-11 px-4 text-sm" data-action="geolocate#locate" data-geolocate-target="button">
+      <%= icon(:locate, css: "size-4") %>
+      <span><%= t("searches.filters.near_me") %></span>
+    </button>
+
+    <%= select_tag :area,
+          options_for_select(areas.map { |area| [ area.name, area.slug ] }, search.area),
+          include_blank: t("searches.filters.any_area"),
+          class: "field-input min-h-11 w-auto flex-1 py-0 text-sm",
+          aria: { label: t("searches.filters.area") },
+          data: { action: "geolocate#chooseArea" } %>
+  </div>
+  <p class="hidden text-sm font-semibold text-error-700" data-geolocate-target="error"><%= t("searches.filters.location_failed") %></p>
+
+  <details class="group" <%= "open" if search.filtered? %>>
+    <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold text-ink-800">
+      <%= icon(:filter, css: "size-4") %>
+      <%= t("searches.filters.more") %>
+      <% if search.filtered? %>
+        <span class="rounded-full bg-marigold-200 px-2 text-xs font-extrabold text-ink-950"><%= t("searches.filters.on") %></span>
+      <% end %>
+    </summary>
+
+    <div class="space-y-5 pt-3 pb-2">
+      <% if search.origin? %>
+        <fieldset>
+          <legend class="field-label"><%= t("searches.filters.distance") %></legend>
+          <div class="flex flex-wrap gap-2">
+            <% ListingSearch::RADII_KM.each do |radius| %>
+              <label class="chip">
+                <%= radio_button_tag :radius_km, radius, search.effective_radius_km == radius, class: "sr-only" %>
+                <%= t("units.kilometres", count: local_number(radius)) %>
+              </label>
+            <% end %>
+          </div>
+        </fieldset>
+      <% end %>
+
+      <fieldset>
+        <legend class="field-label"><%= t("searches.filters.kind") %></legend>
+        <div class="flex flex-wrap gap-2">
+          <% Listing::KINDS.each do |kind| %>
+            <label class="chip">
+              <%= check_box_tag "kinds[]", kind, search.kinds.include?(kind), class: "sr-only", id: "kind_#{kind}" %>
+              <%= t("listings.kinds.#{kind}") %>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <fieldset class="grid grid-cols-2 gap-3">
+        <legend class="field-label"><%= t("searches.filters.price") %></legend>
+        <%= number_field_tag :min_price, search.min_price, min: 0, step: 500, inputmode: "numeric",
+              placeholder: t("searches.filters.min"), class: "field-input", aria: { label: t("searches.filters.min") } %>
+        <%= number_field_tag :max_price, search.max_price, min: 0, step: 500, inputmode: "numeric",
+              placeholder: t("searches.filters.max"), class: "field-input", aria: { label: t("searches.filters.max") } %>
+      </fieldset>
+
+      <fieldset>
+        <legend class="field-label"><%= t("searches.filters.amenities") %></legend>
+        <div class="flex flex-wrap gap-2">
+          <% Listing::AMENITIES.each do |amenity| %>
+            <label class="chip">
+              <%= check_box_tag "amenities[]", amenity, search.amenities.include?(amenity), class: "sr-only", id: "amenity_#{amenity}" %>
+              <%= t("listings.amenities.#{amenity}") %>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <label class="flex min-h-11 cursor-pointer items-center gap-3 font-semibold text-ink-900">
+        <%= check_box_tag :owners_only, "1", search.owners_only, class: "size-5 accent-ink-800" %>
+        <%= t("searches.filters.owners_only") %>
+      </label>
+
+      <button type="submit" class="btn btn-primary w-full sm:w-auto"><%= t("searches.filters.apply") %></button>
+    </div>
+  </details>
+<% end %>

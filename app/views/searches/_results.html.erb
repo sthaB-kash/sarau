@@ -1,0 +1,17 @@
+<%# One page of results inside a Turbo Frame. The next page loads into the frame
+    at the bottom when it scrolls into view; without JavaScript it is a link. %>
+<%= turbo_frame_tag "results_#{search.cursor.presence || "first"}" do %>
+  <div class="mt-4 grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+    <% result.listings.each_with_index do |listing, index| %>
+      <%= render "listings/card", listing:, eager: search.cursor.blank? && index < 2 %>
+    <% end %>
+  </div>
+
+  <% if result.next_cursor %>
+    <%= turbo_frame_tag "results_#{result.next_cursor}", src: search_path(search.to_params(cursor: result.next_cursor)), loading: :lazy, class: "block" do %>
+      <div class="mt-8 flex justify-center">
+        <%= link_to t("searches.show.more"), search_path(search.to_params(cursor: result.next_cursor)), class: "btn btn-quiet", data: { turbo_frame: "_top" } %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>

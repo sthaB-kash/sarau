@@ -3,6 +3,7 @@
 class ApplicationController < ActionController::Base
   include Localized
   include Authentication
+  include PublicCaching
   include Pundit::Authorization
 
   # Rails' :modern list blocks many older Android phones. These are the oldest

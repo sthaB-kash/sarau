@@ -1,0 +1,43 @@
+<%# A search result. Works with PublicListing (search) and Listing (saved list).
+    Locals: listing, eager (first cards load at once; the rest lazily). %>
+<% eager = local_assigns.fetch(:eager, false) %>
+<% cover_srcset = listing.respond_to?(:cover_srcset) ? listing.cover_srcset : listing.cover_photo&.srcset %>
+<% cover_url = listing.respond_to?(:cover_url) ? listing.cover_url(400) : listing.cover_photo&.url(400) %>
+<% placeholder = listing.respond_to?(:cover_placeholder) ? listing.cover_placeholder : listing.cover_photo&.placeholder %>
+
+<article class="group relative">
+  <div class="relative aspect-4/3 overflow-hidden rounded-card bg-muted-100">
+    <% if placeholder %>
+      <img src="<%= placeholder %>" alt="" class="absolute inset-0 size-full scale-110 object-cover blur-md" aria-hidden="true">
+    <% end %>
+    <% if cover_url %>
+      <img src="<%= cover_url %>"
+           srcset="<%= cover_srcset %>"
+           sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+           alt="<%= listing.title %>"
+           loading="<%= eager ? "eager" : "lazy" %>"
+           decoding="async"
+           class="relative size-full object-cover transition-transform duration-300 group-hover:scale-102 motion-reduce:transition-none">
+    <% else %>
+      <div class="flex size-full items-center justify-center text-muted-400"><%= icon(:camera, css: "size-8") %></div>
+    <% end %>
+
+    <% if listing.poster_type == "broker" %>
+      <span class="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-xs font-extrabold text-ink-900"><%= t("listings.poster_types.broker") %></span>
+    <% end %>
+    <% if listing.respond_to?(:distance_m) && listing.distance_m %>
+      <span class="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-ink-950/80 px-3 py-1 text-sm font-semibold text-white">
+        <%= icon(:pin, css: "size-3.5") %>
+        <%= distance(listing.distance_m) %>
+      </span>
+    <% end %>
+  </div>
+
+  <div class="mt-3 px-1">
+    <p class="text-2xl leading-none font-extrabold text-ink-900"><%= listing_price(listing) %></p>
+    <h3 class="mt-1.5 line-clamp-1 font-semibold text-ink-950">
+      <%= link_to listing.title, listing_path(listing.id), class: "after:absolute after:inset-0 focus-visible:outline-none", data: { turbo_frame: "_top" } %>
+    </h3>
+    <p class="text-sm text-muted-600"><%= listing_summary(listing) %></p>
+  </div>
+</article>

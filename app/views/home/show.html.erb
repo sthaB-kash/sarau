@@ -1,24 +1,33 @@
 <% content_for :title, t("home.title") %>
 
-<section class="-mx-4 -mt-4 bg-ink-900 px-4 pt-6 pb-10 text-white sm:-mx-6 sm:rounded-b-[2rem] sm:px-8">
+<section class="-mx-4 -mt-4 bg-ink-900 px-4 pt-6 pb-10 text-white sm:-mx-6 sm:rounded-b-4xl sm:px-8">
   <h1 class="max-w-xl text-4xl leading-tight font-extrabold text-balance sm:text-5xl"><%= t("home.headline") %></h1>
   <p class="mt-3 max-w-lg text-lg text-ink-100"><%= t("app.tagline") %></p>
 
-  <%= form_with url: home_path, method: :get, class: "mt-6 space-y-4" do |form| %>
+  <%= form_with url: search_path, method: :get, class: "mt-6 space-y-4", data: { controller: "geolocate" } do |form| %>
+    <%= hidden_field_tag :lat, nil, data: { geolocate_target: "lat" } %>
+    <%= hidden_field_tag :lng, nil, data: { geolocate_target: "lng" } %>
     <fieldset class="inline-flex rounded-full bg-ink-800 p-1">
-      <legend class="sr-only"><%= t("home.rent") %> / <%= t("home.sale") %></legend>
-      <% %w[rent sale].each do |purpose| %>
-        <label class="min-h-11 cursor-pointer rounded-full px-5 py-2 font-semibold text-ink-100 has-checked:bg-white has-checked:text-ink-900">
-          <%= form.radio_button :purpose, purpose, checked: purpose == "rent", class: "sr-only" %>
+      <legend class="sr-only"><%= t("home.purpose") %></legend>
+      <% ListingSearch::PURPOSES.each do |purpose| %>
+        <label class="inline-flex min-h-11 cursor-pointer items-center rounded-full px-5 font-semibold text-ink-100 has-checked:bg-white has-checked:text-ink-900">
+          <%= radio_button_tag :purpose, purpose, purpose == "rent", class: "sr-only" %>
           <%= t("home.#{purpose}") %>
         </label>
       <% end %>
     </fieldset>
 
-    <button type="button" class="btn btn-accent w-full text-lg sm:w-auto">
-      <%= icon(:locate) %>
-      <%= t("home.near_me") %>
-    </button>
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <button type="button" class="btn btn-accent text-lg" data-action="geolocate#locate" data-geolocate-target="button">
+        <%= icon(:locate) %>
+        <%= t("home.near_me") %>
+      </button>
+      <button type="submit" class="btn border border-ink-600 text-white hover:bg-ink-800">
+        <%= icon(:search) %>
+        <%= t("home.browse_all") %>
+      </button>
+    </div>
+    <p class="hidden text-sm font-semibold text-marigold-200" data-geolocate-target="error"><%= t("searches.filters.location_failed") %></p>
   <% end %>
 </section>
 
@@ -26,7 +35,7 @@
   <h2 class="text-lg font-extrabold text-ink-900"><%= t("home.or_area") %></h2>
   <ul class="mt-3 flex flex-wrap gap-2">
     <% @areas.each do |area| %>
-      <li><%= link_to area.name, home_path, class: "chip" %></li>
+      <li><%= link_to area.name, search_path(area: area.slug), class: "chip" %></li>
     <% end %>
   </ul>
 </section>
@@ -36,5 +45,8 @@
     <h2 class="text-xl font-extrabold text-ink-900"><%= t("home.owners_post") %></h2>
     <p class="mt-1 text-muted-700"><%= t("home.owners_post_body") %></p>
   </div>
-  <%= link_to t("home.post_cta"), new_verification_path, class: "btn btn-primary" %>
+  <%= link_to new_listing_path, class: "btn btn-primary" do %>
+    <%= icon(:plus) %>
+    <%= t("home.post_cta") %>
+  <% end %>
 </section>

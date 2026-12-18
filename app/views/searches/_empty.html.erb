@@ -1,0 +1,18 @@
+<div class="mt-8 rounded-card bg-muted-50 p-6 text-center">
+  <h2 class="text-xl font-extrabold text-ink-900"><%= t("searches.empty.heading") %></h2>
+  <p class="mx-auto mt-1 max-w-md text-muted-600"><%= t("searches.empty.body") %></p>
+  <div class="mt-5 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+    <% if search.wider_radius_km %>
+      <%= link_to t("searches.empty.wider", distance: local_number(search.wider_radius_km)),
+            search_path(search.to_params(radius_km: search.wider_radius_km)), class: "btn btn-primary" %>
+    <% end %>
+    <% if search.filtered? %>
+      <%= link_to t("searches.empty.fewer_filters"),
+            search_path(search.to_params(kinds: nil, amenities: nil, owners_only: nil, min_price: nil, max_price: nil)),
+            class: "btn btn-quiet" %>
+    <% end %>
+    <% if search.wider_radius_km.nil? && !search.filtered? && search.purpose == "rent" %>
+      <%= link_to t("searches.empty.try_sale"), search_path(search.to_params(purpose: "sale")), class: "btn btn-quiet" %>
+    <% end %>
+  </div>
+</div>
