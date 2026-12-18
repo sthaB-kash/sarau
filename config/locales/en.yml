@@ -76,3 +76,18 @@ en:
     privacy: "Privacy"
     safety: "Safety"
     safety_tip: "Never pay anything before you have visited the place."
+  photos:
+    picker:
+      label: "Photos"
+      hint: "1 to 15 photos. The first one is the cover. Clear daytime photos get the most calls."
+      add: "Add photos"
+      remove: "Remove photo"
+      messages:
+        preparing: "Preparing…"
+        uploading: "Uploading…"
+        processing: "Processing…"
+        ready: "Ready"
+        failed: "Upload failed. Remove it and try again."
+        rejected: "This file is not a photo we can use."
+        tooLarge: "This photo is over 12 MB."
+        tooMany: "You can add up to 15 photos."
