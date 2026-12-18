@@ -101,3 +101,43 @@ _Added as I go; the newest are at the bottom._
   because sign-in pages are never cached.
 - **A server was already running on port 3000** (pid 31112) when I started. I did not touch it and ran my own on
   port 3055 for checks.
+
+### Phases 4 to 6
+
+- **Commit messages.** As you asked, every commit now starts with feat:, fix:, docs:, chore: or test:. I
+  reworded the earlier commits on the unmerged branches the same way. Only the messages changed: the
+  content and branch layout are the same, and nothing was pushed.
+- **Personal parts of public pages** (save, contact, report) load in a lazy Turbo Frame from a
+  `private, no-store` URL. That is what lets the listing and search pages be cached by the CDN for everyone.
+- **The header account link** always points to `/account`. Visitors who aren't signed in are sent to sign
+  in from there, so cached pages stay the same for everyone.
+- **Flash messages** after posting or editing now show on My listings, which is private. Public pages
+  can't show a flash because they don't read the session.
+- **Contact limit:** 30 different listings a day. Opening the same listing again on the same day doesn't count.
+- **Reports** keep a JSON snapshot of the listing, so they still make sense after the owner deletes it.
+  A second report from the same person updates their open one, and each user can file 10 a day.
+- **Account deletion** removes listings, photos (and their files), sessions, saved listings, sign-in
+  codes and the phone number. Reports and the audit log stay, with the user's name removed. A banned
+  user's number stays blocked as a digest.
+- **Owner actions on someone else's listing return 404, not 403**, so nobody can tell which listing ids exist.
+- **Hidden listings** can't be renewed or edited by the owner. Only a moderator can restore them.
+- **Legal pages** have one template per language, and each is marked as a draft for a lawyer to review.
+  I wrote them from the brief and common Nepali rental practice (booking-fee scams, lalpurja,
+  citizenship card). They are not legal advice.
+- **The admin area is English only.** It answers 404 to everyone who isn't staff and needs an SMS
+  sign-in from the last 12 hours. It is never cached.
+- **Roles:** moderators get the moderation queue, listings, reports and listing limits. Admins also get
+  users, bans, role changes, the audit log, the stats dashboard and failed jobs.
+- **Every moderation action needs a reason** and writes the audit log in the same transaction.
+  Administrate is read-only, except for user roles, which go through the same audited method.
+- **Banning** hides the user's active and expired listings, closes reports on them, signs them out
+  everywhere and blocks the number. Unbanning leaves the listings hidden, so a moderator restores
+  them one by one.
+- **The dashboard** counts by day in Nepal time and is cached for 10 minutes. The SMS-today number is
+  live, and it turns red at 80% of the budget.
+- **Expiry reminders are off by default**, because every SMS costs money. When on, they never use the
+  last 20% of the daily SMS budget, so sign-in codes always get through.
+- **Data retention:** sessions are deleted when they expire, sign-in codes after a day, counters after
+  30 days and contact reveals after 90 days. I picked these as sensible defaults; change them in
+  `DataCleanupJob` if you want.
+
