@@ -1,0 +1,28 @@
+<%# Sarau's copy of rails_google_map's partial (from `rails generate rails_google_map:views`).
+    Changed from the gem's version:
+      - no inline style="border:0;": the Content Security Policy blocks inline styles,
+        so the border comes off with a class (config.map_class) instead
+      - no width/height attributes: the classes size it, so it fills the card on any phone
+    Locals (render_google_map passes all of them):
+      url           — the embed URL, from google_map_embed_url (required)
+      title         — iframe title, read out by screen readers
+      wrapper_class — CSS class for the surrounding div
+      map_class     — CSS class for the iframe
+%>
+<% url = local_assigns.fetch(:url, nil) %>
+<% title = local_assigns.fetch(:title, nil) %>
+<% wrapper_class = local_assigns.fetch(:wrapper_class) { RailsGoogleMap.configuration.wrapper_class } %>
+<% map_class = local_assigns.fetch(:map_class) { RailsGoogleMap.configuration.map_class } %>
+
+<% if url.present? %>
+  <div class="<%= wrapper_class %>">
+    <%= content_tag :iframe,
+                    "",
+                    src: url,
+                    class: map_class.presence,
+                    title: title.presence,
+                    loading: "lazy",
+                    referrerpolicy: "no-referrer-when-downgrade",
+                    allowfullscreen: true %>
+  </div>
+<% end %>

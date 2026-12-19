@@ -138,6 +138,7 @@ en:
       show_map: "Show on map"
       loading_map: "Loading map…"
       map_approximate: "The pin is about 100 m from the real place. You get the exact location with the owner's number."
+      map_title: "Map of the approximate location"
       published: "Posted %{date}"
       share: "Share"
       link_copied: "Link copied"

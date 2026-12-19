@@ -87,7 +87,8 @@ Production settings come from the environment (`config/deploy.yml` and `.kamal/s
 | `SMS_DAILY_LIMIT` | The most SMS the app sends in a day, 1000 by default. Admins are emailed when it runs out. |
 | `ADMIN_PHONES` | Comma-separated numbers that become admins when they sign in. |
 | `ADMIN_ALERT_EMAILS`, `MAIL_FROM` | Who gets operational alerts, and the sender address. |
-| `MAP_TILE_URL`, `MAP_TILE_ATTRIBUTION` | Map tile provider. The public OpenStreetMap server must not be used in production. |
+| `MAP_TILE_URL`, `MAP_TILE_ATTRIBUTION` | Map tile provider for the search map and the pin picker (Leaflet). The public OpenStreetMap server must not be used in production. |
+| `GOOGLE_MAPS_EMBED_KEY` | Google Maps Embed API key for the map on a listing page (the `rails_google_map` gem). Free to use. Without it, Google's unofficial keyless embed is used. |
 | `EXPIRY_REMINDERS` | `true` turns on reminder SMS 3 days before a listing expires. Off by default. |
 | `WEB_CONCURRENCY`, `RAILS_MAX_THREADS`, `JOB_THREADS` | Puma processes, threads per process, and job threads. |
 | `DB_STATEMENT_TIMEOUT` | Longest a single query may run, 15s by default. |
@@ -122,7 +123,10 @@ Production settings come from the environment (`config/deploy.yml` and `.kamal/s
 5. **Sparrow SMS.** Get an account, a token and an approved sender identity.
 6. **A map tile provider** (for example MapTiler or Stadia Maps). Put its URL template in
    `MAP_TILE_URL` and its credit line in `MAP_TILE_ATTRIBUTION`.
-7. **A container registry account.** Docker Hub works.
+7. **A Google Maps Embed API key**, for the map on a listing page. In the Google Cloud console,
+   enable the Maps Embed API, create a key and restrict it to your domain (it reaches the browser
+   in the map's URL). Put it in `GOOGLE_MAPS_EMBED_KEY`.
+8. **A container registry account.** Docker Hub works.
 
 ### First deploy
 

@@ -3,7 +3,8 @@
 # Content Security Policy: only Sarau's own scripts and styles run. The two
 # inline blocks (the import map and the unsupported-browser page's style)
 # carry a per-response nonce. Images may also come from the photo CDN and the
-# map tile server, and uploads go straight to the R2 originals bucket.
+# map tile server, and uploads go straight to the R2 originals bucket. The map
+# on a listing page is a Google Maps embed, so Google may be framed, and only it.
 #
 # Set CSP_REPORT_ONLY=true to try a change without enforcing it.
 #
@@ -37,6 +38,7 @@ Rails.application.configure do
     policy.base_uri :self
     policy.object_src :none
     policy.frame_ancestors :none
+    policy.frame_src "https://www.google.com"
     policy.form_action :self
     policy.font_src :self
     policy.manifest_src :self

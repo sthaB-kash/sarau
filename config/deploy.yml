@@ -65,6 +65,7 @@ env:
     - ADMIN_PHONES
     - ADMIN_ALERT_EMAILS
     - MAP_TILE_ATTRIBUTION
+    - GOOGLE_MAPS_EMBED_KEY
 
 aliases:
   console: app exec --interactive --reuse "bin/rails console"

@@ -11,6 +11,7 @@ class SecurityHeadersTest < ActionDispatch::IntegrationTest
     assert_match(/style-src 'self' 'nonce-[^']+'/, csp)
     assert_no_match(/unsafe-inline|unsafe-eval/, csp)
     assert_match "https://tile.openstreetmap.org", csp
+    assert_match "frame-src https://www.google.com", csp
   end
 
   test "the import map carries the nonce from the header" do
