@@ -22,7 +22,8 @@ export default class extends Controller {
 
   async connect() {
     this.#loadStylesheet()
-    const { default: L } = await import("leaflet")
+    // The vendored build is Leaflet's ES module, which has named exports only (no default).
+    const L = await import("leaflet")
     if (!this.element.isConnected) return
     this.L = L
     this.map = L.map(this.canvasTarget, { zoomControl: true, attributionControl: true })
