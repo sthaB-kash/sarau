@@ -98,6 +98,16 @@
   --color-error-700: #b91c1c;
 
   --radius-card: 1.25rem;
+  --radius-hero: 2.5rem;
+  --leading-hero: 1.05;
+
+  /* A slow bob for the illustration on the landing page. */
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
 }
 
 @layer base {
@@ -164,6 +174,19 @@
 
   .link {
     @apply font-semibold text-ink-700 underline decoration-ink-200 decoration-2 underline-offset-4 hover:decoration-ink-600;
+  }
+
+  /* A faint dot grid behind the landing page hero. */
+  .hero-dots {
+    @apply bg-[radial-gradient(var(--color-ink-400)_1px,transparent_1px)] bg-size-[22px_22px] mask-b-from-10%;
+  }
+
+  .float-delay-1 {
+    @apply [animation-delay:1.2s];
+  }
+
+  .float-delay-2 {
+    @apply [animation-delay:2.4s];
   }
 
   /* Map markers (Leaflet divIcons). */

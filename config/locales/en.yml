@@ -43,6 +43,63 @@ en:
     owners_post: "Have a place to rent out?"
     owners_post_body: "Post it free in two minutes. Renters call you directly."
     post_cta: "Post a listing"
+    eyebrow: "Rooms, flats and land, straight from the owner"
+    where: "Where"
+    what: "What"
+    any_kind: "Any type"
+    search: "Search"
+    see_all: "See all"
+    areas_body: "Popular neighbourhoods across Kathmandu, Lalitpur and Bhaktapur."
+    listing_count:
+      zero: "No listings yet"
+      one: "1 listing"
+      other: "%{count} listings"
+    stats:
+      listings: "Live listings"
+      areas: "Areas"
+      commission: "Commission"
+      zero: "0%"
+    hero_pins:
+      room_price: "Rs 8,000/mo"
+      room: "Room in Baneshwor"
+      flat_price: "Rs 22,000/mo"
+      flat: "2BHK flat in Patan"
+      call: "Call the owner"
+      no_broker: "No broker in between"
+    trust:
+      direct:
+        title: "Talk to the owner"
+        body: "Call or message directly. No middleman."
+      free:
+        title: "Free for renters"
+        body: "No fees, no commission, no sign-up to browse."
+      verified:
+        title: "Verified numbers"
+        body: "Every poster signs in with a Nepali mobile number."
+    latest:
+      title: "Just listed"
+      body: "The newest places for rent across the valley."
+    kinds:
+      title: "What are you looking for?"
+      body: "From a single room to a whole building."
+    how:
+      title: "How Sarau works"
+      body: "Three simple steps from search to keys."
+      search:
+        title: "Search nearby"
+        body: "Use your location or pick an area, then filter by price and type."
+      visit:
+        title: "See it on the map"
+        body: "Check photos, amenities and the rough location before you go."
+      call:
+        title: "Call and visit"
+        body: "Talk to the owner directly and visit before you pay anything."
+    owners_points:
+      free: "Free to post"
+      photos: "Up to 15 photos"
+      calls: "Calls come straight to you"
+    safety_body: "Meet in person, check the place and the papers, and report anything that looks wrong."
+    safety_link: "Safety tips"
   verifications:
     new:
       title: "Sign in"

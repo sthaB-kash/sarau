@@ -1,52 +1,289 @@
+<%# The landing page: search first, then latest places, types, areas, how it works and a call to owners. %>
 <% content_for :title, t("home.title") %>
 
-<section class="-mx-4 -mt-4 bg-ink-900 px-4 pt-6 pb-10 text-white sm:-mx-6 sm:rounded-b-4xl sm:px-8">
-  <h1 class="max-w-xl text-4xl leading-tight font-extrabold text-balance sm:text-5xl"><%= t("home.headline") %></h1>
-  <p class="mt-3 max-w-lg text-lg text-ink-100"><%= t("app.tagline") %></p>
+<%# Hero %>
+<section class="relative -mx-4 -mt-4 overflow-hidden bg-ink-900 px-4 pt-8 pb-10 text-white sm:mx-0 sm:mt-0 sm:rounded-4xl sm:px-10 sm:py-12">
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="absolute -top-32 -right-24 size-96 rounded-full bg-ink-500/40 blur-3xl"></div>
+    <div class="absolute -bottom-40 -left-20 size-96 rounded-full bg-marigold-500/20 blur-3xl"></div>
+    <div class="hero-dots absolute inset-0 opacity-40"></div>
+  </div>
 
-  <%= form_with url: search_path, method: :get, class: "mt-6 space-y-4", data: { controller: "geolocate" } do |form| %>
-    <%= hidden_field_tag :lat, nil, data: { geolocate_target: "lat" } %>
-    <%= hidden_field_tag :lng, nil, data: { geolocate_target: "lng" } %>
-    <fieldset class="inline-flex rounded-full bg-ink-800 p-1">
-      <legend class="sr-only"><%= t("home.purpose") %></legend>
-      <% ListingSearch::PURPOSES.each do |purpose| %>
-        <label class="inline-flex min-h-11 cursor-pointer items-center rounded-full px-5 font-semibold text-ink-100 has-checked:bg-white has-checked:text-ink-900">
-          <%= radio_button_tag :purpose, purpose, purpose == "rent", class: "sr-only" %>
-          <%= t("home.#{purpose}") %>
-        </label>
+  <div class="relative grid items-center gap-10 lg:grid-cols-2">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-sm font-semibold text-marigold-200">
+        <span class="relative flex size-2" aria-hidden="true">
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-marigold-300 opacity-75 motion-reduce:hidden"></span>
+          <span class="relative inline-flex size-2 rounded-full bg-marigold-400"></span>
+        </span>
+        <%= t("home.eyebrow") %>
+      </p>
+
+      <h1 class="mt-5 max-w-xl text-4xl leading-hero font-extrabold tracking-tight text-balance sm:text-6xl"><%= t("home.headline") %></h1>
+      <p class="mt-4 max-w-lg text-lg text-ink-100"><%= t("app.tagline") %></p>
+
+      <%# Search card %>
+      <%= form_with url: search_path, method: :get,
+                    class: "mt-8 rounded-3xl bg-white p-3 text-ink-950 shadow-2xl shadow-ink-950/40 sm:p-4",
+                    data: { controller: "geolocate" } do %>
+        <%= hidden_field_tag :lat, nil, data: { geolocate_target: "lat" } %>
+        <%= hidden_field_tag :lng, nil, data: { geolocate_target: "lng" } %>
+
+        <fieldset class="flex rounded-full bg-muted-100 p-1">
+          <legend class="sr-only"><%= t("home.purpose") %></legend>
+          <% ListingSearch::PURPOSES.each do |purpose| %>
+            <label class="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-full px-5 font-semibold text-muted-600 transition
+                          has-checked:bg-ink-900 has-checked:text-white has-checked:shadow has-focus-visible:ring-2 has-focus-visible:ring-ink-400">
+              <%= radio_button_tag :purpose, purpose, purpose == "rent", class: "sr-only" %>
+              <%= t("home.#{purpose}") %>
+            </label>
+          <% end %>
+        </fieldset>
+
+        <div class="mt-3 grid gap-3 sm:grid-cols-2">
+          <label class="block">
+            <span class="field-label px-1 text-xs tracking-wide text-muted-500 uppercase"><%= t("home.where") %></span>
+            <%= select_tag :area,
+                           options_for_select(@areas.map { |area| [ area.name, area.slug ] }),
+                           include_blank: t("searches.filters.any_area"),
+                           class: "field-input bg-muted-50" %>
+          </label>
+          <label class="block">
+            <span class="field-label px-1 text-xs tracking-wide text-muted-500 uppercase"><%= t("home.what") %></span>
+            <%= select_tag "kinds[]",
+                           options_for_select(Listing::KINDS.map { |kind| [ t("listings.kinds.#{kind}"), kind ] }),
+                           include_blank: t("home.any_kind"),
+                           id: "home_kind",
+                           class: "field-input bg-muted-50" %>
+          </label>
+        </div>
+
+        <div class="mt-3 flex flex-col gap-2 sm:flex-row">
+          <button type="submit" class="btn btn-primary flex-1 text-lg">
+            <%= icon(:search) %>
+            <%= t("home.search") %>
+          </button>
+          <button type="button"
+                  class="btn btn-accent flex-1 text-lg"
+                  data-geolocate-target="button"
+                  data-action="geolocate#locate">
+            <%= icon(:locate) %>
+            <%= t("home.near_me") %>
+          </button>
+        </div>
+        <p class="mt-2 hidden px-1 text-sm font-semibold text-error-700" data-geolocate-target="error"><%= t("searches.filters.location_failed") %></p>
       <% end %>
-    </fieldset>
 
-    <div class="flex flex-col gap-3 sm:flex-row">
-      <button type="button" class="btn btn-accent text-lg" data-action="geolocate#locate" data-geolocate-target="button">
-        <%= icon(:locate) %>
-        <%= t("home.near_me") %>
-      </button>
-      <button type="submit" class="btn border border-ink-600 text-white hover:bg-ink-800">
-        <%= icon(:search) %>
-        <%= t("home.browse_all") %>
-      </button>
+      <%# Figures %>
+      <dl class="mt-8 grid max-w-lg grid-cols-3 gap-4">
+        <div>
+          <dt class="text-sm text-ink-200"><%= t("home.stats.listings") %></dt>
+          <dd class="text-3xl font-extrabold"><%= number_with_delimiter(@live_count) %></dd>
+        </div>
+        <div>
+          <dt class="text-sm text-ink-200"><%= t("home.stats.areas") %></dt>
+          <dd class="text-3xl font-extrabold"><%= @areas.size %></dd>
+        </div>
+        <div>
+          <dt class="text-sm text-ink-200"><%= t("home.stats.commission") %></dt>
+          <dd class="text-3xl font-extrabold text-marigold-300"><%= t("home.stats.zero") %></dd>
+        </div>
+      </dl>
     </div>
-    <p class="hidden text-sm font-semibold text-marigold-200" data-geolocate-target="error"><%= t("searches.filters.location_failed") %></p>
-  <% end %>
+
+    <%# Illustration only: a stylised valley map with price pins. %>
+    <div class="relative mx-auto hidden aspect-square w-full max-w-md lg:block" aria-hidden="true">
+      <div class="absolute inset-0 rotate-3 rounded-hero bg-ink-700/60 ring-1 ring-white/10"></div>
+      <div class="absolute inset-0 -rotate-2 overflow-hidden rounded-hero bg-ink-800 ring-1 ring-white/15">
+        <svg class="size-full" viewBox="0 0 400 400" fill="none" stroke-linecap="round">
+          <path class="stroke-ink-600" d="M-20 120 C 80 100, 140 180, 220 160 S 360 90, 430 130" stroke-width="14"/>
+          <path class="stroke-ink-600" d="M60 -20 C 90 100, 70 220, 140 300 S 200 420, 210 430" stroke-width="10"/>
+          <path class="stroke-ink-700" d="M-20 290 C 100 260, 220 320, 430 260" stroke-width="18"/>
+          <path class="stroke-ink-700" d="M300 -20 C 280 120, 330 220, 300 430" stroke-width="8"/>
+          <circle class="stroke-marigold-400/25" cx="200" cy="200" r="120" stroke-width="2" stroke-dasharray="6 8"/>
+          <circle class="fill-marigold-400/10 stroke-marigold-400/40" cx="200" cy="200" r="60" stroke-width="2"/>
+          <circle class="stroke-marigold-400/50" cx="200" cy="200" r="16" stroke-width="3"/>
+          <circle class="fill-marigold-400" cx="200" cy="200" r="9"/>
+        </svg>
+      </div>
+
+      <div class="absolute top-10 left-2 flex animate-float items-center gap-2 rounded-2xl bg-white px-3 py-2 text-ink-900 shadow-xl motion-reduce:animate-none">
+        <span class="flex size-9 items-center justify-center rounded-xl bg-marigold-100 text-marigold-700"><%= icon(:bed) %></span>
+        <span>
+          <span class="block text-sm font-extrabold"><%= t("home.hero_pins.room_price") %></span>
+          <span class="block text-xs text-muted-500"><%= t("home.hero_pins.room") %></span>
+        </span>
+      </div>
+      <div class="float-delay-1 absolute top-1/2 right-0 flex animate-float items-center gap-2 rounded-2xl bg-white px-3 py-2 text-ink-900 shadow-xl motion-reduce:animate-none">
+        <span class="flex size-9 items-center justify-center rounded-xl bg-ink-100 text-ink-700"><%= icon(:home) %></span>
+        <span>
+          <span class="block text-sm font-extrabold"><%= t("home.hero_pins.flat_price") %></span>
+          <span class="block text-xs text-muted-500"><%= t("home.hero_pins.flat") %></span>
+        </span>
+      </div>
+      <div class="float-delay-2 absolute bottom-8 left-10 flex animate-float items-center gap-2 rounded-2xl bg-white px-3 py-2 text-ink-900 shadow-xl motion-reduce:animate-none">
+        <span class="flex size-9 items-center justify-center rounded-xl bg-success-50 text-success-700"><%= icon(:phone) %></span>
+        <span>
+          <span class="block text-sm font-extrabold"><%= t("home.hero_pins.call") %></span>
+          <span class="block text-xs text-muted-500"><%= t("home.hero_pins.no_broker") %></span>
+        </span>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="mt-8">
-  <h2 class="text-lg font-extrabold text-ink-900"><%= t("home.or_area") %></h2>
-  <ul class="mt-3 flex flex-wrap gap-2">
+<%# Trust strip %>
+<ul class="mt-6 grid gap-3 sm:grid-cols-3">
+  <% HomeHelper::TRUST_POINTS.each do |key, name| %>
+    <li class="flex items-center gap-3 rounded-2xl border border-muted-200 bg-white p-4">
+      <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-ink-50 text-ink-700"><%= icon(name) %></span>
+      <span>
+        <span class="block font-extrabold text-ink-900"><%= t("home.trust.#{key}.title") %></span>
+        <span class="block text-sm text-muted-600"><%= t("home.trust.#{key}.body") %></span>
+      </span>
+    </li>
+  <% end %>
+</ul>
+
+<%# Latest listings %>
+<% if @latest.any? %>
+  <section class="mt-14" aria-labelledby="latest-heading">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 id="latest-heading" class="text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl"><%= t("home.latest.title") %></h2>
+        <p class="mt-1 text-muted-600"><%= t("home.latest.body") %></p>
+      </div>
+      <%= link_to search_path(purpose: "rent", sort: "newest"),
+                  class: "group hidden shrink-0 items-center gap-1 font-semibold text-ink-700 hover:text-ink-900 sm:inline-flex" do %>
+        <%= t("home.see_all") %>
+        <%= icon(:arrow_right, css: "size-4 transition-transform group-hover:translate-x-0.5") %>
+      <% end %>
+    </div>
+
+    <div class="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      <% @latest.each_with_index do |listing, index| %>
+        <%= render "listings/card", listing:, eager: index < 3 %>
+      <% end %>
+    </div>
+
+    <%= link_to search_path(purpose: "rent", sort: "newest"), class: "btn btn-quiet mt-6 w-full sm:hidden" do %>
+      <%= t("home.see_all") %>
+      <%= icon(:arrow_right, css: "size-4") %>
+    <% end %>
+  </section>
+<% end %>
+
+<%# Browse by type %>
+<section class="mt-14" aria-labelledby="kinds-heading">
+  <h2 id="kinds-heading" class="text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl"><%= t("home.kinds.title") %></h2>
+  <p class="mt-1 text-muted-600"><%= t("home.kinds.body") %></p>
+
+  <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <% Listing::KINDS.each do |kind| %>
+      <li>
+        <%= link_to kind_search_path(kind),
+                    class: "group flex h-full flex-col gap-3 rounded-card border border-muted-200 bg-white p-4 transition
+                            hover:-translate-y-0.5 hover:border-ink-300 hover:shadow-lg hover:shadow-ink-900/5
+                            focus-visible:ring-2 focus-visible:ring-ink-400 focus-visible:outline-none
+                            motion-reduce:transition-none motion-reduce:hover:translate-y-0" do %>
+          <span class="flex size-11 items-center justify-center rounded-xl bg-ink-50 text-ink-700 transition-colors group-hover:bg-marigold-400 group-hover:text-ink-950">
+            <%= icon(kind_icon(kind), css: "size-6") %>
+          </span>
+          <span>
+            <span class="block font-extrabold text-ink-900"><%= t("listings.kinds.#{kind}") %></span>
+            <span class="block text-sm text-muted-500"><%= t("home.listing_count", count: @kind_counts.fetch(kind, 0)) %></span>
+          </span>
+        <% end %>
+      </li>
+    <% end %>
+    <li>
+      <%= link_to search_path,
+                  class: "group flex h-full flex-col justify-between gap-3 rounded-card bg-ink-900 p-4 text-white transition hover:bg-ink-800
+                          focus-visible:ring-2 focus-visible:ring-ink-400 focus-visible:outline-none" do %>
+        <span class="flex size-11 items-center justify-center rounded-xl bg-white/10 text-marigold-300"><%= icon(:search, css: "size-6") %></span>
+        <span class="flex items-center gap-1 font-extrabold">
+          <%= t("home.browse_all") %>
+          <%= icon(:arrow_right, css: "size-4 transition-transform group-hover:translate-x-0.5") %>
+        </span>
+      <% end %>
+    </li>
+  </ul>
+</section>
+
+<%# Areas %>
+<section class="mt-14" aria-labelledby="areas-heading">
+  <h2 id="areas-heading" class="text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl"><%= t("home.or_area") %></h2>
+  <p class="mt-1 text-muted-600"><%= t("home.areas_body") %></p>
+
+  <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
     <% @areas.each do |area| %>
-      <li><%= link_to area.name, search_path(area: area.slug), class: "chip" %></li>
+      <li>
+        <%= link_to search_path(area: area.slug),
+                    class: "group flex items-center gap-3 rounded-2xl border border-muted-200 bg-white p-3 transition hover:border-ink-300 hover:bg-ink-50
+                            focus-visible:ring-2 focus-visible:ring-ink-400 focus-visible:outline-none" do %>
+          <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-marigold-50 text-marigold-600 transition-colors group-hover:bg-marigold-400 group-hover:text-ink-950">
+            <%= icon(:pin) %>
+          </span>
+          <span class="min-w-0">
+            <span class="block truncate font-extrabold text-ink-900"><%= area.name %></span>
+            <span class="block text-sm text-muted-500"><%= t("home.listing_count", count: @area_counts.fetch(area.id, 0)) %></span>
+          </span>
+        <% end %>
+      </li>
     <% end %>
   </ul>
 </section>
 
-<section class="mt-10 flex flex-col gap-4 rounded-card bg-marigold-50 p-6 sm:flex-row sm:items-center">
-  <div class="flex-1">
-    <h2 class="text-xl font-extrabold text-ink-900"><%= t("home.owners_post") %></h2>
-    <p class="mt-1 text-muted-700"><%= t("home.owners_post_body") %></p>
+<%# How it works %>
+<section class="mt-14 rounded-4xl bg-muted-50 px-5 py-10 sm:px-10" aria-labelledby="how-heading">
+  <h2 id="how-heading" class="text-center text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl"><%= t("home.how.title") %></h2>
+  <p class="mx-auto mt-1 max-w-lg text-center text-muted-600"><%= t("home.how.body") %></p>
+
+  <ol class="mt-8 grid gap-6 sm:grid-cols-3">
+    <% HomeHelper::HOW_STEPS.each.with_index(1) do |(key, name), step| %>
+      <li class="relative rounded-card bg-white p-6 shadow-sm ring-1 ring-muted-200">
+        <span class="absolute top-5 right-5 text-5xl leading-none font-extrabold text-ink-100" aria-hidden="true"><%= step %></span>
+        <span class="relative flex size-12 items-center justify-center rounded-2xl bg-ink-900 text-marigold-300"><%= icon(name, css: "size-6") %></span>
+        <h3 class="relative mt-4 text-lg font-extrabold text-ink-900"><%= t("home.how.#{key}.title") %></h3>
+        <p class="relative mt-1 text-muted-600"><%= t("home.how.#{key}.body") %></p>
+      </li>
+    <% end %>
+  </ol>
+</section>
+
+<%# Owners %>
+<section class="relative mt-14 overflow-hidden rounded-4xl bg-marigold-400 p-6 text-ink-950 sm:p-10">
+  <div class="pointer-events-none absolute -top-16 -right-16 size-64 rounded-full bg-marigold-300 blur-2xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -right-6 -bottom-10 text-ink-950/10" aria-hidden="true"><%= icon(:key, css: "size-56") %></div>
+
+  <div class="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+    <div>
+      <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl"><%= t("home.owners_post") %></h2>
+      <p class="mt-2 max-w-lg text-lg text-ink-900"><%= t("home.owners_post_body") %></p>
+      <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-semibold">
+        <% HomeHelper::OWNER_POINTS.each do |key| %>
+          <li class="flex items-center gap-1.5">
+            <%= icon(:check, css: "size-4") %>
+            <%= t("home.owners_points.#{key}") %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+    <%= link_to new_listing_path, class: "btn btn-primary min-h-14 px-7 text-lg shadow-xl shadow-ink-950/20" do %>
+      <%= icon(:plus) %>
+      <%= t("home.post_cta") %>
+    <% end %>
   </div>
-  <%= link_to new_listing_path, class: "btn btn-primary" do %>
-    <%= icon(:plus) %>
-    <%= t("home.post_cta") %>
-  <% end %>
+</section>
+
+<%# Safety %>
+<section class="mt-6 flex items-start gap-4 rounded-card border border-muted-200 p-5">
+  <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-success-50 text-success-700"><%= icon(:shield) %></span>
+  <div>
+    <p class="font-extrabold text-ink-900"><%= t("footer.safety_tip") %></p>
+    <p class="mt-1 text-sm text-muted-600">
+      <%= t("home.safety_body") %>
+      <%= link_to t("home.safety_link"), safety_page_path, class: "link" %>
+    </p>
+  </div>
 </section>
