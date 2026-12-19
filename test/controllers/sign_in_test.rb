@@ -15,7 +15,6 @@ class SignInTest < ActionDispatch::IntegrationTest
     assert_match(/sarau_session=/, cookie)
     assert_match(/httponly/i, cookie)
     assert_match(/samesite=lax/i, cookie)
-    assert_equal "1", cookies[:signed_in]
     assert User.exists?(phone: "+9779812345678")
   end
 
@@ -52,7 +51,6 @@ class SignInTest < ActionDispatch::IntegrationTest
       delete session_path(locale: "en")
     end
     assert_redirected_to home_path(locale: "en")
-    assert_predicate cookies[:signed_in], :blank?
   end
 
   test "never writes the code to the log" do
@@ -68,18 +66,4 @@ class SignInTest < ActionDispatch::IntegrationTest
     ActiveJob::Base.logger = old_logger
   end
 
-  test "the sign-in hint cookie is readable by the header script and holds no secret" do
-    sign_in_as(users(:renter))
-    hint = Array(response.headers["Set-Cookie"]).flat_map { |header| header.split("\n") }
-                                                .find { |line| line.start_with?("signed_in=") }
-    assert_match(/\Asigned_in=1;/, hint)
-    assert_no_match(/httponly/i, hint)
-  end
-
-  test "the header offers sign in, the account and posting a listing" do
-    get home_path(locale: "en")
-    assert_select "header a[href=?][data-auth-nav-target=signedOut]", new_verification_path(locale: "en")
-    assert_select "header a[href=?][data-auth-nav-target=signedIn][hidden]", account_path(locale: "en")
-    assert_select "header a[href=?]", new_listing_path(locale: "en"), text: /Post a listing/
-  end
 end

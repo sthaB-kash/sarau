@@ -33,7 +33,8 @@ printed in the `bin/dev` output instead of being sent.
 ## Tests and checks
 
 ```sh
-bin/rails test          # all tests
+bundle exec rspec       # specs (spec/): write all new tests here, in RSpec
+bin/rails test          # the older Minitest suite (test/)
 bin/ci                  # RuboCop, Brakeman, bundler-audit, importmap audit and the tests
 ```
 
