@@ -1,7 +1,7 @@
 <%# Photo picker with per-photo progress. Locals: field_name (input name for photo
     ids), photos (already attached, for the edit form). %>
 <div data-controller="direct-upload"
-     data-direct-upload-url-value="<%= photos_path %>"
+     data-direct-upload-url-value="<%= photos_path(locale: nil) %>"
      data-direct-upload-field-name-value="<%= field_name %>"
      data-direct-upload-max-value="<%= Listing::MAX_PHOTOS %>"
      data-direct-upload-max-bytes-value="<%= Photo::MAX_BYTES %>"
