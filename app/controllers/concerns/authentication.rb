@@ -7,6 +7,9 @@ module Authentication
   extend ActiveSupport::Concern
 
   COOKIE = :sarau_session
+  # Holds no secret, only "1": cached pages are the same for everyone, so the
+  # header reads this in the browser to show "Account" instead of "Sign in".
+  HINT_COOKIE = :signed_in
 
   included do
     helper_method :current_user, :signed_in?
@@ -45,6 +48,8 @@ module Authentication
       record, token = Session.start(user, ip_address: request.remote_ip, user_agent: request.user_agent)
       cookies[COOKIE] = { value: token, expires: record.expires_at, httponly: true, same_site: :lax,
                           secure: Rails.env.production? }
+      cookies[HINT_COOKIE] = { value: "1", expires: record.expires_at, same_site: :lax,
+                               secure: Rails.env.production? }
       Current.session = record
     end
 
@@ -52,6 +57,7 @@ module Authentication
       resume_session&.destroy
       Current.session = nil
       cookies.delete(COOKIE)
+      cookies.delete(HINT_COOKIE)
       reset_session
     end
 

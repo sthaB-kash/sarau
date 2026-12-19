@@ -1,7 +1,27 @@
-<%# Same for every visitor, so cached pages can include it. The account page
-    asks visitors who are not signed in to sign in. %>
-<%= link_to account_path,
-      class: "hidden min-h-11 items-center gap-1.5 rounded-full bg-white/10 px-4 text-sm font-semibold hover:bg-white/20 md:inline-flex" do %>
-  <%= icon(:user, css: "size-4") %>
-  <%= t("nav.account") %>
-<% end %>
+<%# Header actions: post a listing, then sign in or the account. Same for every
+    visitor, so cached pages can include it; auth-nav picks "Sign in" or
+    "Account" in the browser. Phones get both from the tab bar, except sign in. %>
+<div class="flex items-center gap-1.5" data-controller="auth-nav">
+  <%= link_to new_listing_path,
+              class: "btn btn-accent hidden min-h-11 px-4 text-sm md:inline-flex" do %>
+    <%= icon(:plus, css: "size-4") %>
+    <%= t("nav.post_listing") %>
+  <% end %>
+
+  <%= link_to new_verification_path,
+              class: "inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold text-ink-900 hover:bg-ink-50
+                      focus-visible:ring-2 focus-visible:ring-marigold-300 focus-visible:outline-none",
+              data: { auth_nav_target: "signedOut" } do %>
+    <%= icon(:user, css: "size-4") %>
+    <%= t("nav.sign_in") %>
+  <% end %>
+
+  <%= link_to account_path,
+              class: "hidden min-h-11 items-center gap-1.5 rounded-full bg-white/10 px-4 text-sm font-semibold hover:bg-white/20
+                      focus-visible:ring-2 focus-visible:ring-marigold-300 focus-visible:outline-none md:inline-flex",
+              hidden: true,
+              data: { auth_nav_target: "signedIn" } do %>
+    <%= icon(:user, css: "size-4") %>
+    <%= t("nav.account") %>
+  <% end %>
+</div>
