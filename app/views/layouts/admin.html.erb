@@ -4,6 +4,8 @@
     <title><%= content_for(:title) || "Admin" %> · Sarau admin</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex">
+    <link rel="icon" href="/icon.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/logo.svg" type="image/svg+xml">
     <%= csrf_meta_tags %>
     <%= stylesheet_link_tag :app %>
     <%= javascript_importmap_tags %>
@@ -12,7 +14,10 @@
   <body class="min-h-dvh bg-muted-50 text-ink-950">
     <header class="bg-ink-950 text-white">
       <nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 text-sm font-semibold">
-        <span class="text-base font-extrabold">Sarau admin</span>
+        <span class="flex items-center gap-2 text-base font-extrabold">
+          <%= render "shared/logo_mark", css: "h-6 w-auto text-marigold-400", door_css: "text-ink-950" %>
+          Sarau admin
+        </span>
         <%= link_to "Dashboard", admin_root_path, class: "hover:underline" if current_user.admin? %>
         <%= link_to "Moderation queue", admin_moderation_path, class: "hover:underline" %>
         <%= link_to "Listings", admin_listings_path, class: "hover:underline" %>

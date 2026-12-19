@@ -1,6 +1,7 @@
 <header class="bg-ink-900 text-white">
   <div class="mx-auto flex h-16 max-w-5xl items-center gap-3 px-4 sm:px-6">
-    <%= link_to home_path, class: "flex items-baseline gap-2 rounded-lg focus-visible:ring-2 focus-visible:ring-marigold-300 focus-visible:outline-none" do %>
+    <%= link_to home_path, class: "flex items-center gap-2 rounded-lg focus-visible:ring-2 focus-visible:ring-marigold-300 focus-visible:outline-none" do %>
+      <%= render "shared/logo_mark", css: "h-8 w-auto text-marigold-400", door_css: "text-ink-900" %>
       <span class="text-3xl leading-none font-extrabold text-marigold-300" lang="ne">सरौं</span>
       <span class="hidden text-sm font-semibold text-ink-200 sm:inline">Sarau</span>
     <% end %>

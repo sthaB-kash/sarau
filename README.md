@@ -1,3 +1,5 @@
+<img src="public/logo.svg" alt="" width="96" height="96">
+
 # Sarau सरौं
 
 Rooms, flats, houses, shops and land for rent or sale in the Kathmandu Valley, straight from the

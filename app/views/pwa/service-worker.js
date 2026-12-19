@@ -9,7 +9,7 @@
 //   cache is trimmed so it never grows without limit
 // - when the network is down and nothing is cached, an offline page shows
 
-const VERSION = "v1"
+const VERSION = "v2"
 const STATIC_CACHE = `sarau-static-${VERSION}`
 const PAGE_CACHE = `sarau-pages-${VERSION}`
 const PHOTO_CACHE = `sarau-photos-${VERSION}`
@@ -22,7 +22,7 @@ const NEVER_CACHE = [/^\/admin/, /^\/api\//, /^\/(ne|en)\/account/, /^\/(ne|en)\
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(STATIC_CACHE)
-      .then((cache) => cache.addAll([OFFLINE_URL, "/icon-192.png", "/icon.svg"]))
+      .then((cache) => cache.addAll([OFFLINE_URL, "/icon-192.png", "/logo.svg"]))
       .then(() => self.skipWaiting())
   )
 })
