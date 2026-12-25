@@ -87,6 +87,6 @@ gem "administrate", "~> 1.0"
 gem "mission_control-jobs", "~> 1.3"
 
 # Cloudflare R2 (S3-compatible) for photos in production
-gem "aws-sdk-s3", "~> 1.170", require: false
+gem "aws-sdk-s3", "~> 1.250", require: false
 
 gem "rails_google_map", "~> 0.2.0"
